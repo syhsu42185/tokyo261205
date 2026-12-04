@@ -580,6 +580,10 @@ footer{color:var(--muted);font-size:11px;padding:20px 0 10px;line-height:1.6}
 .wx .r.j{text-decoration:underline dotted;text-underline-offset:2px}
 .chibonus{background:#fdeef3;border-radius:10px;padding:8px 10px;margin:6px 0 10px;font-size:12px;line-height:1.55;color:#5a1a33}
 .chibonus span{display:block}.chibonus small{display:block;color:#8a5a6a;margin-top:3px}
+.eat{background:#fff8ee;border-radius:10px;padding:7px 9px;margin:8px 0 4px}
+.eat .eh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px}.eat .eh small{color:#8a5a00;font-size:11px;text-align:right}
+.eat .er{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:5px 0;border-top:1px dashed #ecd9b8;color:inherit;text-decoration:none;font-size:13px}
+.eat .er:first-of-type{border-top:0}.eat .er b{color:#7a4b1d}.eat .er .d{font-size:11.5px;color:#1d4f91;font-weight:700}.eat .er small{grid-column:1/-1;font-size:11.5px;color:#555}
 </style>
 </head>
 <body>
@@ -1092,10 +1096,13 @@ function supplyMap(el,hi){
 }
 const legendHTML=`<div class="legend"><span><i class="s711">7</i>7-11</span><span><i class="slaw">L</i>Lawson</span><span><i class="sfm">F</i>全家</span><span><i class="ssm">超</i>超市</span><span><i class="soth">コ</i>其他超商</span><span>虛線圈＝500m / 1km</span></div>`;
 
+const EAT={"0": {"note": "機場飯店區，走路範圍沒有特色店；宵夜是飯店送的花壽司餐盒，早點睡", "l": []}, "1": {"note": "溫泉街晚上 8 點後幾乎都關，想買要趁傍晚或隔天早上", "l": [["まんじゅう処 おおあみ", "鬼怒川溫泉饅頭老店，現蒸熱呼呼最好吃，晚餐前或隔天早上出發前買", "約 110m", "まんじゅう処 おおあみ 鬼怒川"], ["ふれあい橋", "鬼怒川上的吊橋，走過去看溪谷，晚餐後散步剛好", "約 320m", "ふれあい橋 鬼怒川"], ["鬼怒川溫泉站前", "站前廣場有免費足湯和鬼怒太像；附近 和食 杉ん子、溫泉饅頭店", "約 1km（巴士 5 分）", "鬼怒川温泉駅"]]}, "2": {"note": "山上只有飯店，沒有外面的店", "l": []}, "3": {"note": "飯店離石和溫泉站約 1.5km，走路範圍店不多", "l": [["お食事処 赤富士", "山梨鄉土料理「ほうとう」（南瓜味噌寬麵），口碑店", "約 800m", "お食事処 赤富士 石和"], ["桔梗信玄餅 工場テーマパーク", "信玄餅本家工廠直營店，自己裝袋的「詰め放題」很搶手，常一早就額滿；營業時間以官網為準", "約 1.7km（走 25 分）", "桔梗信玄餅 工場テーマパーク"], ["シャトレーゼ 春日居店", "山梨起家的平價甜點店，泡芙、冰淇淋、蛋糕都很便宜", "約 1.3km", "シャトレーゼ 春日居"]]}, "4": {"note": "飯店在森林裡，走路範圍沒有店；館內有鐵板燒，河口湖站有接駁車", "l": [["ほうとう不動 東恋路店", "白色雲朵造型建築的 ほうとう 名店，要搭車", "約 2.4km", "ほうとう不動 東恋路店"], ["シャトレーゼ 富士河口湖店", "平價甜點店，可買隔天車上吃的點心", "約 2.3km", "シャトレーゼ 富士河口湖店"]]}, "5": {"note": "伊東的店多半 18:00 前關，抵達後先去最近的", "l": [["東海館", "昭和初期的木造溫泉旅館改成的資料館，夜裡點燈很好拍；裡面有和室喫茶室", "約 350m", "東海館 伊東"], ["Sweet House わかば", "1957 年開業的老店，招牌是濃郁的霜淇淋", "約 400m", "スイートハウス わかば 伊東"], ["ぐり茶の杉山", "伊東名產「ぐり茶」（勾玉形綠茶）本店，可以喝也可以買", "約 230m", "ぐり茶の杉山 本店"], ["マルキひもの店", "伊東干物（竹莢魚、金目鯛），真空包裝可帶回飯店", "約 370m", "マルキひもの店 伊東"], ["湯の花通り商店街", "伊東站前老商店街：干物、和菓子、伴手禮一次逛完", "約 600m", "湯の花通り 伊東"]]}, "6": {"note": "台場回來比較晚；隔天 08:00 出發前可以買早餐", "l": [["北品川本通り（旧東海道 品川宿）", "江戶時代東海道第一個宿場，約 800m 的老街，有寺社和老鋪", "約 700m", "北品川本通り商店会"], ["甘味処 いちょうの木", "老街旁的和風甜品店", "約 450m", "甘味処 いちょうの木 北品川"], ["アトレ品川", "品川站 2F：Blue Bottle、THE CITY BAKERY（早上就開，買隔天早餐）", "約 900m", "アトレ品川"], ["品達 品川（拉麵街）", "品川站高輪口高架下，幾家人氣拉麵店集中，宵夜選擇多", "約 1km", "品達 品川"]]}};
+const eatHTML=hi=>{const e=EAT[hi];if(!e)return '';return `<div class="eat"><div class="eh"><b>🍡 附近好逛・好吃</b><small>${e.note}</small></div>${e.l.map(([n,d,m,q])=>`<a class="er" href="${G(q)}" target="_blank" rel="noopener"><b>${n}</b><span class="d">${m}</span><small>${d}</small></a>`).join('')}</div>`};
 const supplyHTML=(s,hi)=>{const h=HOTELS[hi];const cnt=(STORES[hi]||[]).length;return `<div class="supply" data-h="${hi}"><div class="sh"><b>🏪 今晚補給站</b><small>${s.note}</small></div><div class="smap"></div>${legendHTML}
  ${cnt?'':'<p class="warn" style="font-size:13px;margin:4px 0">地圖上附近 3km 內沒有任何超商或超市。</p>'}
  ${h.est?'<p style="font-size:12px;color:var(--muted);margin:2px 0 6px">※ 這間飯店在開放地圖上沒有資料，「宿」的位置是依小書的店家距離推估。</p>':''}
  ${s.rows.map(r=>`<div class="srow"><span class="tag ${T[r[0]]}">${r[0]}</span><span>${r[4]?`<a href="${G(r[4])}" target="_blank" rel="noopener">${r[1]}</a>`:r[1]}</span><span class="d">${r[2]}</span><span class="h">${r[3]}</span></div>`).join('')}
+ ${eatHTML(hi)}
  <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent('コンビニ')}/@${h.ll[0]},${h.ll[1]},16z">📍 Google 找周邊超商 ↗</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent('スーパー')}/@${h.ll[0]},${h.ll[1]},15z">📍 找周邊超市 ↗</a></div></div>`};
 
 /* 分頁 */
