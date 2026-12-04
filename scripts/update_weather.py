@@ -1,4 +1,4 @@
-"""每天抓 Open-Meteo 預報，寫入 weather.json（GitHub Actions 排程執行）。
+"""每天抓 Open-Meteo 預報（溫度、天氣）＋日本氣象廳降雨機率，寫入 weather.json（GitHub Actions 排程執行）。
 格式：{"updated": ISO 時間, "days": {"1": [[溫度, 降雨機率, 天氣代碼] 或 null, x3], ...}}
 """
 import json, urllib.request, urllib.parse, datetime, sys, os
@@ -17,6 +17,39 @@ P = {
 HOUR = [8, 12, 18]                       # 代表溫度的時間
 WIN = [range(6, 11), range(11, 16), range(17, 22)]  # 降雨機率取最大值的時段
 TRIP_END = datetime.date(2026, 12, 12)
+
+def apply_jma(days):
+    """用日本氣象廳官方降雨機率覆蓋：明天以前 6 小時預報，之後週間預報。"""
+    jmap = json.load(open(os.path.join(os.path.dirname(__file__), 'jmap.json')))
+    cache = {}
+    SL = [6, 12, 18]
+    for d, slots in jmap.items():
+        date = f'2026-12-{4 + int(d):02d}'
+        for k, m in enumerate(slots):
+            c = days.get(d) and days[d][k]
+            if not m or not c: continue
+            if m[0] not in cache:
+                try:
+                    cache[m[0]] = json.loads(urllib.request.urlopen(f'https://www.jma.go.jp/bosai/forecast/data/forecast/{m[0]}.json', timeout=30).read().decode('utf-8'))
+                except Exception as e:
+                    print('jma fail', m[0], e); cache[m[0]] = None
+            j = cache[m[0]]
+            if not j: continue
+            p = None
+            st = next((t for t in j[0]['timeSeries'] if 'pops' in t['areas'][0]), None)
+            a = st and next((x for x in st['areas'] if x['area']['code'] == m[1]), None)
+            if a:
+                for i, t in enumerate(st['timeDefines']):
+                    if t[:10] == date and int(t[11:13]) == SL[k] and a['pops'][i] != '': p = int(a['pops'][i])
+            if p is None and len(j) > 1:
+                wt = j[1]['timeSeries'][0]; w = next((x for x in wt['areas'] if x['area']['code'] == m[2]), None)
+                if w:
+                    for i, t in enumerate(wt['timeDefines']):
+                        if t[:10] == date and w['pops'][i] != '': p = int(w['pops'][i])
+            if p is not None:
+                c[1] = p
+                if len(c) < 4: c.append('j')
+                else: c[3] = 'j'
 
 def main():
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
@@ -47,6 +80,7 @@ def main():
             wc = [h['weather_code'][idx[x]] for x in WIN[k] if x in idx and h['weather_code'][idx[x]] is not None]
             row.append([round(h['temperature_2m'][idx[HOUR[k]]], 1), max(pp) if pp else None, max(wc) if wc else None])
         days[str(d)] = row
+    apply_jma(days)
     out = {'updated': datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(timespec='minutes'), 'days': days}
     path = os.path.join(os.path.dirname(__file__), '..', 'weather.json')
     with open(path, 'w', encoding='utf-8') as f:
