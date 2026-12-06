@@ -525,6 +525,12 @@ details.supply .in{padding:0 14px 14px}
 #pay .tg.home{background:#efebe4;color:#7b6f5e}
 #pay .tx.home .nm b,#pay .tx.home .mo b{color:#8a8f98}
 #pay .hero .row b.o{color:#ffd9a0}
+#pay .pedit{display:flex;align-items:center;gap:8px;background:#fff4dc;border:1.5px solid #f0c36a;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:13px;color:#7a4a00}
+#pay .pedit b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pay .pedit button{border:0;background:#fff;border-radius:999px;font:inherit;font-size:12px;font-weight:700;padding:4px 10px;color:#7a4a00;cursor:pointer}
+#pay .tx[data-ei]{cursor:pointer}
+#pay .tx.editing{background:#fff8e6;box-shadow:inset 4px 0 0 #f0a020}
+#pay .po.cashrow .cdot{background:#6b7a8c}
 /* ===== 刷卡：記帳 App 風格 ===== */
 #pay .hero{background:linear-gradient(135deg,#17304f,#2d5a8c);color:#fff;border-radius:18px;padding:16px 18px;margin-top:12px;box-shadow:0 6px 18px rgba(23,48,79,.25)}
 #pay .hero .l{font-size:12px;opacity:.75;letter-spacing:.05em}
@@ -1488,6 +1494,7 @@ el.innerHTML=`<div class="wrap">
  <div class="wallet" id="pQuota"></div>
  <div class="whead"><h3>✏️ 記一筆</h3><span>輸入金額＋店名，下面告訴你刷哪張</span></div>
  <div class="pform addcard">
+  <div id="pEdit"></div>
   <div class="cseg"><button type="button" data-cur="jpy" class="on">¥ 日幣</button><button type="button" data-cur="twd">NT$ 台幣</button></div>
   <div class="amtin"><span id="pSym">¥</span><input id="pJpy" type="number" inputmode="decimal" placeholder="0"></div>
   <em id="pTwd"></em>
@@ -1520,18 +1527,23 @@ function renderRes(){
   const {yen,twd}=amt(),base=twd||1000;
   document.querySelectorAll('#pay .cseg button').forEach(x=>x.classList.toggle('on',x.dataset.cur===cur.cur));$('pSym').textContent=cur.cur==='twd'?'NT$':'¥';
   $('pTwd').textContent=cur.cur==='twd'?(twd?'只記台幣（填帳單上的金額）':''):(yen?`≈ NT$${fmt(twd)}（含 1.5% 手續費）`:'');
-  if(!cur.store.trim()&&!twd){$('pRes').innerHTML='';return}
+  if(!cur.store.trim()&&!twd){$('pRes').innerHTML='';$('pEdit').innerHTML=cur.edit!=null?'<div class="pedit">✏️ <b>編輯中</b><button id="pEditX">取消</button></div>':'';return}
   const cat=cur.cat||guess(cur.store);
+  const held=cur.edit!=null?S.log.splice(cur.edit,1)[0]:null;
   const rk=CARDS.map(c=>({c,...calc(c.id,cat,base)})).sort((a,b)=>(a.over-b.over)||(b.rate-a.rate));
+  if(held)S.log.splice(cur.edit,0,held);
+  const ed=cur.edit!=null,was=id=>ed&&held&&held.card===id?' <small style="color:#b26b00">（原本）</small>':'';
   const b=rk[0],tip=noteFor(cur.store);
   const lg=+cur.jpy>0;
   $('pRes').innerHTML=`<div class="rec"><div class="rcat">🔎 辨識為 <select id="pCat">${Object.entries(CATS).map(([k,[e,t]])=>`<option value="${k}" ${k===cat?'selected':''}>${e} ${t}</option>`).join('')}</select></div>
    ${tip?`<div class="ptip">💡 ${tip}</div>`:''}
-   <div class="pbest" style="--c:${b.c.color}"><div class="pbh"><span class="ccmini"></span><div><small>👍 建議刷</small><b>${b.c.name}</b></div><em>${b.rate.toFixed(1)}%</em></div>
+   <div class="pbest" style="--c:${b.c.color}"><div class="pbh"><span class="ccmini"></span><div><small>👍 建議刷</small><b>${b.c.name}</b>${was(b.c.id)}</div><em>${b.rate.toFixed(1)}%</em></div>
      <div class="pbn">${b.notes.join('・')}</div>
      <details class="pbm"><summary>結帳注意</summary><p>📌 ${REMTXT[b.c.id]}<br>💴 店員問幣別一律選「日圓」，選台幣（DCC）會多收匯差</p></details>
-     ${lg?`<button class="plog big" data-card="${b.c.id}">刷了，記一筆<span>回饋約 NT$${fmt(b.reward)}</span></button>`:'<div class="pbn" style="color:var(--muted)">輸入金額後就能直接記帳</div>'}</div>
-   <div class="pothers"><div class="poh">其他卡</div>${rk.slice(1).map(r=>`<div class="po ${r.over?'over':''}"><span class="cdot" style="background:${r.c.color}"></span><b>${r.c.name}</b><em>${r.rate.toFixed(1)}%</em>${lg?`<button class="plog sm" data-card="${r.c.id}">記</button>`:'<span></span>'}<small>${r.notes.join('・')}</small></div>`).join('')}</div></div>`;
+     ${lg?`<button class="plog big" data-card="${b.c.id}">${ed?'儲存修改（用這張）':'刷了，記一筆'}<span>回饋約 NT$${fmt(b.reward)}</span></button>`:'<div class="pbn" style="color:var(--muted)">輸入金額後就能直接記帳</div>'}</div>
+   <div class="pothers"><div class="poh">其他付款方式</div>${rk.slice(1).map(r=>`<div class="po ${r.over?'over':''}"><span class="cdot" style="background:${r.c.color}"></span><b>${r.c.name}${was(r.c.id)}</b><em>${r.rate.toFixed(1)}%</em>${lg?`<button class="plog sm" data-card="${r.c.id}">${ed?'存':'記'}</button>`:'<span></span>'}<small>${r.notes.join('・')}</small></div>`).join('')}
+     <div class="po cashrow"><span class="cdot"></span><b>💴 付現金${was('cash')}</b><em style="color:var(--muted)">0%</em>${lg?`<button class="plog sm" data-card="cash">${ed?'存':'記'}</button>`:'<span></span>'}<small>不刷卡，只記帳</small></div></div></div>`;
+  $('pEdit').innerHTML=ed&&held?`<div class="pedit">✏️ <b>編輯中：${held.place||'（未命名）'}</b><button id="pEditX">取消</button></div>`:'';
 }
 let filt=null;
 const WD='日一二三四五六';
@@ -1547,12 +1559,12 @@ function renderLog(){renderQuota();
      const wd=WD[new Date(d+'T00:00:00').getDay()];
      return `<div class="dg"><div class="dh"><span><b>${d.slice(5).replace('-','/')}</b>週${wd}</span><em>${sn?`${st?`¥${fmt(st)}・`:''}NT$${fmt(sn)}`:''}${so?`<small style="color:#9a8a72;font-weight:500"> ${sn?'＋':''}🏠${fmt(so)}</small>`:''}</em></div>`+
       L.slice().reverse().map(([x,i])=>{const c=CARDS.find(c=>c.id===x.card)||{color:'#6b7a8c'};
-       const tp=isTrip(x);return `<div class="tx ${tp?'':'home'}" style="--c:${c.color}"><div class="ic">${x.card==='cash'?'💴':(CATS[x.cat]||['🛍️'])[0]}</div>
+       const tp=isTrip(x);return `<div class="tx ${tp?'':'home'} ${cur.edit===i?'editing':''}" data-ei="${i}" style="--c:${c.color}"><div class="ic">${x.card==='cash'?'💴':(CATS[x.cat]||['🛍️'])[0]}</div>
         <div class="nm"><b>${x.place||CATS[x.cat][1]}</b><small><span class="cdot" style="background:${c.color}"></span>${cardName(x.card)}<button class="tg ${tp?'trip':'home'}" data-tg="${i}">${tp?'✈️ 旅費':'🏠 非旅費'}</button><label class="dtw">改日期<input type="date" class="lidt" data-di="${i}" value="${x.date}"></label></small></div>
         <div class="mo">${x.jpy?`<b>¥${fmt(x.jpy)}</b><small>NT$${fmt(x.twd)}</small>`:`<b>NT$${fmt(x.twd)}</b>`}${x.reward?`<small class="rw">+${fmt(x.reward)} 回饋</small>`:''}</div>
         <button class="del" data-i="${i}" aria-label="刪除">✕</button></div>`}).join('')+'</div>'}).join(''))
    ||`<div class="empty">${filt?'這張卡還沒有紀錄':'還沒有紀錄<br>上面輸入店名和金額，按「刷了，記一筆」'}</div>`;
-  $('pLog').insertAdjacentHTML('beforeend',`<details class="manual"><summary>＋ 記一筆現金（日期用上面「📅 記到」）</summary><div class="mf"><input id="mPlace" placeholder="店名／品項"><input id="mJpy" type="number" inputmode="numeric" placeholder="¥"><button id="mAdd">記下</button></div></details>`);
+  $('pLog').insertAdjacentHTML('beforeend','<p class="pnote">點一筆帳就能編輯（金額、店名、卡、日期、旅費）</p>');
 }
 function renderQuota(){
   const C=id=>CARDS.find(c=>c.id===id);
@@ -1609,17 +1621,26 @@ el.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.lim||t.dataset.used||['oUc','oRate','cU','cK','cC'].includes(t.id)){renderRes();renderLog();return}
   if(t.id==='impF'&&t.files[0]){t.files[0].text().then(x=>{try{S=Object.assign({},DEF,JSON.parse(x));save();all()}catch(_){alert('檔案格式不對')}})}});
 el.addEventListener('click',e=>{const cc=e.target.closest('.cc');if(cc){filt=filt===cc.dataset.f?null:cc.dataset.f;renderLog();if(filt)$('pLog').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const tx=e.target.closest('#pay .tx[data-ei]');
+  if(tx&&!e.target.closest('button,label,input')){const i=+tx.dataset.ei,x=S.log[i];
+    cur={store:x.place||'',jpy:String(x.jpy||x.twd),cat:x.cat,cur:x.jpy?'jpy':'twd',date:x.date,trip:isTrip(x),edit:i};
+    $('pStore').value=cur.store;$('pJpy').value=cur.jpy;showDate();renderRes();renderLog();
+    $('pEdit').scrollIntoView({behavior:'smooth',block:'center'});return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.id==='pEditX'){cur={store:'',jpy:'',cat:null,cur:'jpy',date:todayStr(),trip:inTrip(todayStr())};$('pStore').value='';$('pJpy').value='';showDate();renderRes();renderLog();return}
   if(b.dataset.s){cur.store=b.dataset.s;cur.cat=null;$('pStore').value=cur.store;renderRes();$('pJpy').focus();return}
   if(b.id==='fClr'){filt=null;renderLog();return}
   if(b.dataset.cur){cur.cur=b.dataset.cur;renderRes();$('pJpy').focus();return}
   if(b.id==='pTrip'){cur.trip=!cur.trip;showDate();return}
   if(b.dataset.tg){const x=S.log[+b.dataset.tg];x.trip=!isTrip(x);save();renderLog();return}
-  if(b.classList.contains('plog')){const {yen,twd}=amt();if(!twd)return;const cat=cur.cat||guess(cur.store),r=calc(b.dataset.card,cat,twd);
-    S.log.push({date:cur.date||todayStr(),place:cur.store.trim(),cat,jpy:yen||null,twd,card:b.dataset.card,reward:r.reward,caps:r.caps,trip:cur.trip});save();
-    cur={store:'',jpy:'',cat:null,cur:'jpy',date:cur.date,trip:cur.trip};$('pStore').value='';$('pJpy').value='';renderRes();renderLog();
+  if(b.classList.contains('plog')){const {yen,twd}=amt();if(!twd)return;const cat=cur.cat||guess(cur.store),ed=cur.edit;
+    if(ed!=null)S.log.splice(ed,1);
+    const r=b.dataset.card==='cash'?{reward:0,caps:{}}:calc(b.dataset.card,cat,twd);
+    const o={date:cur.date||todayStr(),place:cur.store.trim(),cat,jpy:yen||null,twd,card:b.dataset.card,reward:r.reward,caps:r.caps,trip:cur.trip};
+    if(ed!=null)S.log.splice(ed,0,o);else S.log.push(o);save();
+    cur={store:'',jpy:'',cat:null,cur:'jpy',date:ed!=null?todayStr():cur.date,trip:ed!=null?inTrip(todayStr()):cur.trip};showDate();$('pStore').value='';$('pJpy').value='';renderRes();renderLog();
     $('pLog').scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(b.classList.contains('del')){if(confirm('刪除這筆？')){S.log.splice(+b.dataset.i,1);save();renderRes();renderLog()}return}
+  if(b.classList.contains('del')){if(confirm('刪除這筆？')){S.log.splice(+b.dataset.i,1);if(cur.edit!=null){cur.edit=null;$('pEdit').innerHTML=''}save();renderRes();renderLog()}return}
   if(b.id==='mAdd'){const yen=+$('mJpy').value;if(!yen)return;S.log.push({date:cur.date||todayStr(),place:$('mPlace').value,cat:'mall',jpy:yen,twd:toTWD(yen),card:'cash',reward:0,caps:{},trip:cur.trip});save();renderLog();return}
   if(b.id==='expBtn'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='tokyo-pay-backup.json';a.click();return}
   if(b.id==='clrBtn'){if(confirm('清除全部記帳紀錄？（設定會保留）')){S.log=[];save();renderRes();renderLog()}return}});
