@@ -437,6 +437,15 @@ details.supply .in{padding:0 14px 14px}
 #pay .prow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
 #pay .prow span{font-size:20px;font-weight:800;color:var(--navy)}
 #pay .prow input{flex:1;min-width:120px;font:inherit;font-size:18px;font-weight:700;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px}
+#pay .pcur{font:inherit;font-size:15px;font-weight:800;color:#fff;background:var(--navy);border:0;border-radius:10px;padding:9px 12px;white-space:nowrap}
+#pay .pq{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:9px 11px;margin-top:8px}
+#pay .pq .h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+#pay .pq .h b{font-size:14px}
+#pay .pq .h em{font-style:normal;font-weight:800;font-size:15px;color:var(--c)}
+#pay .pq .bar{height:7px;background:#eef1f5;border-radius:99px;margin:6px 0 4px;overflow:hidden}
+#pay .pq .bar i{display:block;height:100%;background:var(--c)}
+#pay .pq small{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+#pay .pq small.w{color:#b3261e}
 #pay .prow em{width:100%;font-style:normal;font-size:11.5px;color:var(--muted)}
 #pay .pcat{font-size:12px;color:var(--muted);margin:10px 2px 6px}
 #pay .pcat select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);max-width:100%}
@@ -1310,7 +1319,7 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 if(!S.v||S.v<2){S.richL2=true;S.ucardRate=4.5;S.v=2;save();}
 if(S.v<3){S.kmReg=true;S.cubePlan=true;S.richL2=true;S.v=3;save();}
 const REMTXT={uni:'免登錄；每月加碼約 NT$6,250，用完自動降到 3%',km:'記得出發前到玉山網站「登錄」2026 下半年日本活動，才有指定店 6%',ucard:'記得 12 月仍訂閱「UP選」，並維持帳單 e 化＋玉山帳戶自動扣繳',rich:'記得 App 切到「玩旅刷」，並維持台新帳戶自動扣繳（Level 2）',cube:'記得 App 切到「趣旅行」；去 EDION 前先在 App 領加碼券'};
-const CAP={uni8:6250,km6:8333,edion:5970};
+const CAP={uni8:6250,km6:8333,edion:5970,uc35:142857};
 const capLeft=k=>Math.max(0,CAP[k]-(S.capUsed[k]||0)-S.log.filter(x=>x.caps&&x.caps[k]).reduce((a,x)=>a+x.caps[k],0));
 const spentOn=id=>S.log.filter(x=>x.card===id).reduce((a,x)=>a+x.twd,0);
 const limitLeft=id=>S.limits[id]?S.limits[id]-(S.used[id]||0)-spentOn(id):null;
@@ -1335,7 +1344,8 @@ function calc(card,cat,twd){
     if(!S.cubePlan){add(0.3,twd);n.push('⚠️ 沒切「趣旅行」只有 0.3%')}
     else{add(3,twd);n.push('趣旅行 3%');if(cat==='edion'){const c=Math.min(twd,capLeft('edion'));if(c>0){add(6.7,c);caps.edion=c}n.push('EDION 加碼 6.7%（先在 App 領券）')}}
   }else if(card==='rich'){if(S.richL2){add(3.3,twd);n.push('玩旅刷 3.3%')}else{add(1.3,twd);n.push('⚠️ 未達 Level 2 只有 1.3%')}}
-  else if(card==='ucard'){add(+S.ucardRate||0,twd);n.push(`UP選 ${S.ucardRate}%`)}
+  else if(card==='ucard'){const R=+S.ucardRate||0,bse=Math.min(R,1),bo=R-bse;add(bse,twd);const c=Math.min(twd,capLeft('uc35'));if(c>0&&bo>0){add(bo,c);caps.uc35=c}
+    n.push(c<twd?(c?`UP選加碼只剩 NT$${fmt(capLeft('uc35'))}，超過部分 1%`:'本月 UP選加碼已用完，只剩 1%'):`UP選 ${R}%`)}
   const left=limitLeft(card),over=left!==null&&left<twd;
   if(over)n.unshift(`❗ 額度只剩 NT$${fmt(left)}，不夠`);
   return {rate:twd?r/twd*100:0,reward:Math.floor(r),caps,notes:n,over};
@@ -1349,17 +1359,22 @@ const TODAY={
  8:['FAMIMA PARK','HUMAN MADE','lululemon','ADERERROR','Stüssy','ポケモンセンター','Shake Shack','Chiikawa','SHIRO','LE LABO','Suica 儲值'],
 };
 const tripDay=()=>{const d=new Date(),t=new Date(d.getTime()+(d.getTimezoneOffset()+540)*60000);const s=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();return s>=20261205&&s<=20261212?s-20261204:0};
-let cur={store:'',jpy:'',cat:null};
+let cur={store:'',jpy:'',cat:null,cur:'jpy'};
+// 金額：預設日幣；切成台幣時，輸入的是信用卡帳單台幣（含 1.5% 手續費）
+const amt=()=>{const v=+cur.jpy||0;return cur.cur==='twd'?{yen:Math.round(v/(S.rate*1.015)),twd:Math.round(v)}:{yen:v,twd:toTWD(v)}};
+const toJPY=t=>Math.round(t/(S.rate*1.015));
 const el=document.getElementById('pay');
 el.innerHTML=`<div class="wrap">
  <div id="pRem" hidden></div>
  <h2 class="sec">💳 這間店刷哪張？</h2>
  <div class="pform">
   <input id="pStore" placeholder="輸入店名，例：ADERERROR、松本清、7-11" autocomplete="off">
-  <div class="prow"><span>¥</span><input id="pJpy" type="number" inputmode="numeric" placeholder="金額"><em id="pTwd"></em></div>
+  <div class="prow"><button id="pCur" class="pcur" type="button">¥ 日幣</button><input id="pJpy" type="number" inputmode="numeric" placeholder="金額（點左邊切換 ¥／NT$）"><em id="pTwd"></em></div>
   <div class="ppl" id="pToday"></div>
  </div>
  <div id="pRes"></div>
+ <h2 class="sec">🎯 各卡高回饋額度還剩</h2>
+ <div id="pQuota"></div>
  <h2 class="sec">📒 記帳</h2>
  <div id="pLog"></div>
  <details class="psets"><summary>⚙️ 額度與設定</summary><div id="pSet"></div></details>
@@ -1381,8 +1396,9 @@ S.chk=S.chk||{};
 function renderRem(){const done=REM.filter(([k,f])=>f?S[f]:S.chk[k]).length;
   $('pRem').innerHTML=`<details class="prem" ${done<REM.length?'open':''}><summary>📌 出發前確認 <b>${done}/${REM.length}</b>${done<REM.length?' <i>還有沒做的</i>':' ✅'}</summary>${REM.map(([k,f,t])=>`<label class="${(f?S[f]:S.chk[k])?'dn':''}"><input type="checkbox" data-rem="${k}" ${(f?S[f]:S.chk[k])?'checked':''}> ${t}</label>`).join('')}</details>`}
 function renderRes(){
-  const yen=+cur.jpy||0,twd=toTWD(yen),base=twd||1000;
-  $('pTwd').textContent=yen?`≈ NT$${fmt(twd)}（含 1.5% 手續費）`:'';
+  const {yen,twd}=amt(),base=twd||1000;
+  $('pCur').textContent=cur.cur==='twd'?'NT$ 台幣':'¥ 日幣';
+  $('pTwd').textContent=yen?(cur.cur==='twd'?`≈ ¥${fmt(yen)}（台幣金額當作含 1.5% 手續費的帳單金額）`:`≈ NT$${fmt(twd)}（含 1.5% 手續費）`):'';
   if(!cur.store.trim()&&!yen){$('pRes').innerHTML='<div class="pnote">輸入店名（和金額），這裡會告訴你刷哪張。</div>';return}
   const cat=cur.cat||guess(cur.store);
   const rk=CARDS.map(c=>({c,...calc(c.id,cat,base)})).sort((a,b)=>(a.over-b.over)||(b.rate-a.rate));
@@ -1394,24 +1410,41 @@ function renderRes(){
      ${yen?`<div class="pb3"><span>回饋約 NT$${fmt(b.reward)}</span><button class="plog" data-card="${b.c.id}">刷了，記一筆</button></div>`:'<div class="pb2">（輸入金額後可以直接記帳）</div>'}</div>
    <div class="pothers">${rk.slice(1).map(r=>`<div class="po ${r.over?'over':''}"><span class="cdot" style="background:${r.c.color}"></span><b>${r.c.name}</b><em>${r.rate.toFixed(1)}%</em>${yen?`<button class="plog sm" data-card="${r.c.id}">記</button>`:''}<small>${r.notes.join('・')}<br><span class="rm">📌 ${REMTXT[r.c.id]}</span></small></div>`).join('')}</div>`;
 }
-function renderLog(){
+function renderLog(){renderQuota();
   const tot=S.log.reduce((a,x)=>a+x.twd,0),rew=S.log.reduce((a,x)=>a+x.reward,0),ty=S.log.reduce((a,x)=>a+x.jpy,0);
   const byDay={};S.log.forEach((x,i)=>{(byDay[x.date]=byDay[x.date]||[]).push([x,i])});
   $('pLog').innerHTML=`<div class="sum"><div><b>¥${fmt(ty)}</b><span>總消費</span></div><div><b>NT$${fmt(tot)}</b><span>約台幣</span></div><div><b>NT$${fmt(rew)}</b><span>預估回饋</span></div></div>
-   <div class="pcaps"><span>加碼額度剩：</span><i>uniopen NT$${fmt(capLeft('uni8'))}</i><i>熊本熊 NT$${fmt(capLeft('km6'))}</i>${CARDS.filter(c=>S.limits[c.id]).map(c=>`<i>${c.name.split(' ')[1]} 額度剩 NT$${fmt(limitLeft(c.id))}</i>`).join('')}</div>
    ${Object.keys(byDay).sort().reverse().map(d=>{const L=byDay[d];const st=L.reduce((a,[x])=>a+x.jpy,0);
      return `<div class="ld"><span>${d.slice(5).replace('-','/')}</span><em>¥${fmt(st)}</em></div>`+L.slice().reverse().map(([x,i])=>`<div class="li"><div><b>${x.place||CATS[x.cat][1]}</b><small><span class="cdot" style="background:${(CARDS.find(c=>c.id===x.card)||{color:'#999'}).color}"></span>${cardName(x.card)}${x.reward?`・回饋 NT$${x.reward}`:''}</small></div><em>¥${fmt(x.jpy)}<small>NT$${fmt(x.twd)}</small></em><button class="del" data-i="${i}">×</button></div>`).join('')}).join('')||'<div class="pnote">還沒有紀錄。上面輸入店名和金額，按「刷了，記一筆」。</div>'}
    <details class="manual"><summary>＋ 記一筆現金</summary><div class="mf"><input id="mPlace" placeholder="店名／品項"><input id="mJpy" type="number" inputmode="numeric" placeholder="¥"><button id="mAdd">記下</button></div></details>`;
+}
+function renderQuota(){
+  const Q=k=>({left:capLeft(k),cap:CAP[k]});
+  const row=(c,head,rate,o)=>{const lim=limitLeft(c.id);
+    return `<div class="pq" style="--c:${c.color}"><div class="h"><b>${c.name}・${head}</b><em>${o.left===undefined?'無上限':'剩 NT$'+fmt(o.left)}</em></div>
+     ${o.left===undefined?'':`<div class="bar"><i style="width:${Math.max(0,Math.min(100,o.left/o.cap*100))}%"></i></div>`}
+     <small>${o.left===undefined?'':`≈ 還能刷 ¥${fmt(toJPY(o.left))}（上限 NT$${fmt(o.cap)}）・`}${rate}</small>
+     ${o.warn?`<small class="w">⚠️ ${o.warn}</small>`:''}
+     ${lim!==null?`<small>信用額度剩 NT$${fmt(lim)}</small>`:''}</div>`};
+  const C=id=>CARDS.find(c=>c.id===id);
+  $('pQuota').innerHTML=
+   row(C('uni'),'加碼 8%','每月加碼 500 點封頂，用完只剩海外 3%',Q('uni8'))+
+   row(C('km'),'指定店加碼 6%','每期加碼 NT$500 封頂，用完只剩日本 2.5%',Object.assign(Q('km6'),{warn:S.kmReg?'':'還沒登錄活動，指定店加碼拿不到'}))+
+   row(C('ucard'),`UP選 ${S.ucardRate}%`,'加碼 3.5% 每月 5,000 點封頂，用完剩 1%',Q('uc35'))+
+   row(C('rich'),'玩旅刷 3.3%','官網沒列回饋上限',{warn:S.richL2?'':'沒維持 Level 2 只有 1.3%'})+
+   row(C('cube'),'趣旅行 3%','一般日本消費沒列上限',{warn:S.cubePlan?'':'App 沒切趣旅行只有 0.3%'})+
+   row(C('cube'),'EDION 加碼 6.7%','只限 EDION 愛電王，先在 App 領券',Q('edion'))+
+   '<p class="pnote">剩餘額度＝上限 − 出發前已刷（⚙️設定）− 這裡記的帳，以「消費台幣」計。點數上限依 2026 下半年權益查詢，實際以銀行為準。</p>';
 }
 function renderSet(){
   $('pSet').innerHTML=`<div class="setg">${CARDS.map(c=>`<div class="st"><b><span class="cdot" style="background:${c.color}"></span>${c.name}</b><label>信用額度 NT$<input data-lim="${c.id}" type="number" inputmode="numeric" value="${S.limits[c.id]||''}"></label><label>出發前已用 NT$<input data-used="${c.id}" type="number" inputmode="numeric" value="${S.used[c.id]||''}"></label></div>`).join('')}</div>
   <div class="opts">
    <label>Unicard 日本回饋 <input id="oUc" type="number" step="0.1" value="${S.ucardRate}"> %</label>
-   <label>本月出發前已用加碼：uniopen NT$<input id="cU" type="number" value="${S.capUsed.uni8||''}"> 熊本熊 NT$<input id="cK" type="number" value="${S.capUsed.km6||''}"></label>
+   <label>本月出發前已刷（算加碼的消費）：uniopen NT$<input id="cU" type="number" value="${S.capUsed.uni8||''}"> 熊本熊 NT$<input id="cK" type="number" value="${S.capUsed.km6||''}"> Unicard NT$<input id="cC" type="number" value="${S.capUsed.uc35||''}"></label>
    <label>匯率（1 日圓＝台幣）<input id="oRate" type="number" step="0.0001" value="${S.rate}"></label>
   </div>
   <div class="btns"><button class="btn" id="expBtn">匯出備份</button><label class="btn">匯入備份<input id="impF" type="file" accept=".json" hidden></label><button class="btn" id="clrBtn" style="background:#8a97a8">清除記帳</button></div>
-  <p class="buynote">記帳只存在這支手機的瀏覽器，不會上傳；建議「加入主畫面」使用，換手機前先匯出備份。回饋規則依 2026/11 查詢：uniopen 海外實體 3%＋加碼 8%（每月 500 點）；熊本熊 日本 2.5%＋指定店 6%（每期 NT$500，需登錄）；Unicard UP選 4.5%；Richart 玩旅刷 3.3%；CUBE 趣旅行 3%、EDION 券 6.7%。皆收 1.5% 國外手續費，實際以銀行為準。</p>`;
+  <p class="buynote">記帳只存在這支手機的瀏覽器，不會上傳；建議「加入主畫面」使用，換手機前先匯出備份。回饋規則依 2026/11 查詢：uniopen 海外實體 3%＋加碼 8%（每月 500 點）；熊本熊 日本 2.5%＋指定店 6%（每期 NT$500，需登錄）；Unicard UP選 4.5%（加碼 3.5% 每月 5,000 點）；Richart 玩旅刷 3.3%；CUBE 趣旅行 3%、EDION 券 6.7%。皆收 1.5% 國外手續費，實際以銀行為準。</p>`;
 }
 const all=()=>{renderRes();renderLog();renderSet()};
 el.addEventListener('input',e=>{const t=e.target;
@@ -1422,20 +1455,22 @@ el.addEventListener('input',e=>{const t=e.target;
   if(t.id==='oUc'){S.ucardRate=+t.value||0;save();return}
   if(t.id==='oRate'){S.rate=+t.value||S.rate;S.rateManual=true;save();return}
   if(t.id==='cU'){S.capUsed.uni8=+t.value||0;save();return}
-  if(t.id==='cK'){S.capUsed.km6=+t.value||0;save();return}});
+  if(t.id==='cK'){S.capUsed.km6=+t.value||0;save();return}
+  if(t.id==='cC'){S.capUsed.uc35=+t.value||0;save();return}});
 el.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.rem){const it=REM.find(r=>r[0]===t.dataset.rem);if(it[1])S[it[1]]=t.checked;else S.chk[it[0]]=t.checked;save();renderRem();renderRes();renderSet();return}
   if(t.id==='pCat'){cur.cat=t.value;renderRes();return}
   if(t.id==='oKm'){S.kmReg=t.checked;save();renderRes();renderRem();return}
   if(t.id==='oCube'){S.cubePlan=t.checked;save();renderRes();renderRem();return}
   if(t.id==='oRich'){S.richL2=t.checked;save();renderRes();renderRem();return}
-  if(t.dataset.lim||t.dataset.used||['oUc','oRate','cU','cK'].includes(t.id)){renderRes();renderLog();return}
+  if(t.dataset.lim||t.dataset.used||['oUc','oRate','cU','cK','cC'].includes(t.id)){renderRes();renderLog();return}
   if(t.id==='impF'&&t.files[0]){t.files[0].text().then(x=>{try{S=Object.assign({},DEF,JSON.parse(x));save();all()}catch(_){alert('檔案格式不對')}})}});
 el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.s){cur.store=b.dataset.s;cur.cat=null;$('pStore').value=cur.store;renderRes();$('pJpy').focus();return}
-  if(b.classList.contains('plog')){const yen=+cur.jpy;if(!yen)return;const twd=toTWD(yen),cat=cur.cat||guess(cur.store),r=calc(b.dataset.card,cat,twd);
+  if(b.id==='pCur'){cur.cur=cur.cur==='twd'?'jpy':'twd';renderRes();$('pJpy').focus();return}
+  if(b.classList.contains('plog')){const {yen,twd}=amt();if(!yen)return;const cat=cur.cat||guess(cur.store),r=calc(b.dataset.card,cat,twd);
     S.log.push({date:new Date().toLocaleDateString('sv-SE'),place:cur.store.trim(),cat,jpy:yen,twd,card:b.dataset.card,reward:r.reward,caps:r.caps});save();
-    cur={store:'',jpy:'',cat:null};$('pStore').value='';$('pJpy').value='';renderRes();renderLog();
+    cur={store:'',jpy:'',cat:null,cur:'jpy'};$('pStore').value='';$('pJpy').value='';renderRes();renderLog();
     $('pLog').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.classList.contains('del')){if(confirm('刪除這筆？')){S.log.splice(+b.dataset.i,1);save();renderRes();renderLog()}return}
   if(b.id==='mAdd'){const yen=+$('mJpy').value;if(!yen)return;S.log.push({date:new Date().toLocaleDateString('sv-SE'),place:$('mPlace').value,cat:'mall',jpy:yen,twd:toTWD(yen),card:'cash',reward:0,caps:{}});save();renderLog();return}
