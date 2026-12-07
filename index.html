@@ -1487,9 +1487,9 @@ const limitLeft=id=>S.limits[id]?S.limits[id]-(S.used[id]||0)-spentOn(id):null;
 const toTWD=y=>Math.round(y*S.rate*1.015);
 const fmt=n=>Math.round(n).toLocaleString();
 // Suica：儲值（店名/分類＝suica，用卡或現金付）會加餘額；用 Suica 付款會扣餘額
-// 旅費只算「真的掏錢」：儲值算進去，Suica 付款不再重複算
+// 旅費：儲值不算（只是把錢換成 Suica），用 Suica 花的才算
 const isTop=x=>x.cat==='suica'&&x.card!=='suica';
-const realTW=x=>x.card==='suica'?0:x.twd;
+const realTW=x=>isTop(x)?0:x.twd;
 const suicaTop=()=>S.log.filter(isTop).reduce((a,x)=>a+(x.jpy||toJPY(x.twd)),0);
 const suicaUsed=()=>S.log.filter(x=>x.card==='suica').reduce((a,x)=>a+(x.jpy||0),0);
 const suicaBal=()=>(+S.suicaInit||0)+suicaTop()-suicaUsed();
@@ -1584,7 +1584,7 @@ function renderRes(){
   const rk=CARDS.map(c=>({c,...calc(c.id,cat,base)})).sort((a,b)=>(a.over-b.over)||(b.rate-a.rate));
   if(held)S.log.splice(cur.edit,0,held);
   const ed=cur.edit!=null,was=id=>ed&&held&&held.card===id?' <small style="color:#b26b00">（原本）</small>':'';
-  const b=rk[0],tip=noteFor(cur.store)||(cat==='suica'?`記這筆會把 Suica 餘額加 ¥${fmt(yen||toJPY(twd))}（目前 ¥${fmt(suicaBal())}）`:'');
+  const b=rk[0],tip=noteFor(cur.store)||(cat==='suica'?`記這筆會把 Suica 餘額加 ¥${fmt(yen||toJPY(twd))}（目前 ¥${fmt(suicaBal())}）；儲值不算旅費，之後用 Suica 花的才算`:'');
   const lg=+cur.jpy>0;
   $('pRes').innerHTML=`<div class="rec"><div class="rcat">🔎 辨識為 <select id="pCat">${Object.entries(CATS).map(([k,[e,t]])=>`<option value="${k}" ${k===cat?'selected':''}>${e} ${t}</option>`).join('')}</select></div>
    ${tip?`<div class="ptip">💡 ${tip}</div>`:''}
@@ -1602,19 +1602,19 @@ let filt=null;
 const WD='日一二三四五六';
 function renderLog(){renderQuota();
   const tot=S.log.reduce((a,x)=>a+realTW(x),0),rew=S.log.reduce((a,x)=>a+x.reward,0);
-  const TR=S.log.filter(x=>isTrip(x)&&x.card!=='suica'),tt=TR.reduce((a,x)=>a+x.twd,0),tj=TR.reduce((a,x)=>a+(x.jpy||0),0),oth=tot-tt;
+  const TR=S.log.filter(x=>isTrip(x)&&!isTop(x)),tt=TR.reduce((a,x)=>a+x.twd,0),tj=TR.reduce((a,x)=>a+(x.jpy||0),0),oth=tot-tt;
   $('pHero').innerHTML=`<div class="hero"><div class="l">✈️ 這趟旅費（12/5–12/12，刷卡＋現金）</div><div class="big"><small>NT$</small>${fmt(tt)}</div>
     <div class="row"><div><b>¥${fmt(tj)}</b><span>旅費日幣</span></div><div><b class="g">+${fmt(rew)}</b><span>預估回饋 NT$</span></div><div><b class="o">${fmt(oth)}</b><span>🏠 非旅費 NT$</span></div></div></div>`;
   const L0=S.log.map((x,i)=>[x,i]).filter(([x])=>!filt||x.card===filt);
   $('pFilt').innerHTML=filt?`<button class="fchip" id="fClr">只看 ${cardName(filt)} ✕</button>`:'';
   const byDay={};L0.forEach(p=>{(byDay[p[0].date]=byDay[p[0].date]||[]).push(p)});
-  $('pLog').innerHTML=(Object.keys(byDay).sort().reverse().map(d=>{const L=byDay[d];const LT=L.filter(([x])=>isTrip(x)&&x.card!=='suica'),sn=LT.reduce((a,[x])=>a+x.twd,0),st=LT.reduce((a,[x])=>a+(x.jpy||0),0),so=L.reduce((a,[x])=>a+realTW(x),0)-sn;
+  $('pLog').innerHTML=(Object.keys(byDay).sort().reverse().map(d=>{const L=byDay[d];const LT=L.filter(([x])=>isTrip(x)&&!isTop(x)),sn=LT.reduce((a,[x])=>a+x.twd,0),st=LT.reduce((a,[x])=>a+(x.jpy||0),0),so=L.reduce((a,[x])=>a+realTW(x),0)-sn;
      const wd=WD[new Date(d+'T00:00:00').getDay()];
      return `<div class="dg"><div class="dh"><span><b>${d.slice(5).replace('-','/')}</b>週${wd}</span><em>${sn?`${st?`¥${fmt(st)}・`:''}NT$${fmt(sn)}`:''}${so?`<small style="color:#9a8a72;font-weight:500"> ${sn?'＋':''}🏠${fmt(so)}</small>`:''}</em></div>`+
       L.slice().reverse().map(([x,i])=>{const c=CARDS.find(c=>c.id===x.card)||{color:x.card==='suica'?'#2e9b4a':'#6b7a8c'};
        const tp=isTrip(x);return `<div class="tx ${tp?'':'home'} ${cur.edit===i?'editing':''}" data-ei="${i}" style="--c:${c.color}"><div class="ic">${x.card==='cash'?'💴':x.card==='suica'?'🚃':(CATS[x.cat]||['🛍️'])[0]}</div>
         <div class="nm"><b>${x.place||CATS[x.cat][1]}</b><small><span class="cdot" style="background:${c.color}"></span>${cardName(x.card)}<button class="tg ${tp?'trip':'home'}" data-tg="${i}">${tp?'✈️ 旅費':'🏠 非旅費'}</button><label class="dtw">改日期<input type="date" class="lidt" data-di="${i}" value="${x.date}"></label></small></div>
-        <div class="mo">${x.jpy?`<b>¥${fmt(x.jpy)}</b><small>NT$${fmt(x.twd)}</small>`:`<b>NT$${fmt(x.twd)}</b>`}${x.reward?`<small class="rw">+${fmt(x.reward)} 回饋</small>`:''}${x.card==='suica'?'<small class="sx">Suica 扣款・不重複算</small>':isTop(x)?'<small class="sx">＋Suica 餘額</small>':''}</div>
+        <div class="mo">${x.jpy?`<b>¥${fmt(x.jpy)}</b><small>NT$${fmt(x.twd)}</small>`:`<b>NT$${fmt(x.twd)}</b>`}${x.reward?`<small class="rw">+${fmt(x.reward)} 回饋</small>`:''}${x.card==='suica'?'<small class="sx">Suica 付款</small>':isTop(x)?'<small class="sx">＋Suica 餘額・不算旅費</small>':''}</div>
         <button class="del" data-i="${i}" aria-label="刪除">✕</button></div>`}).join('')+'</div>'}).join(''))
    ||`<div class="empty">${filt?'這張卡還沒有紀錄':'還沒有紀錄<br>上面輸入店名和金額，按「刷了，記一筆」'}</div>`;
   $('pLog').insertAdjacentHTML('beforeend','<p class="pnote">點一筆帳就能編輯（金額、店名、卡、日期、旅費）</p>');
@@ -1656,7 +1656,7 @@ function renderSet(){
    <label>匯率（1 日圓＝台幣）<input id="oRate" type="number" step="0.0001" value="${S.rate}"></label>
   </div>
   <div class="btns"><button class="btn" id="expBtn">匯出備份</button><label class="btn">匯入備份<input id="impF" type="file" accept=".json" hidden></label><button class="btn" id="clrBtn" style="background:#8a97a8">清除記帳</button></div>
-  <p class="buynote">Suica：卡片上填初始餘額；店名打「Suica 儲值」用卡付＝加餘額（算旅費、熊本熊 6%），付款選「🚃 Suica」＝扣餘額（已在儲值時算過，不重複算旅費）。卡片上的「還剩」＝上限 − 本月出發前已刷 − 這裡記的帳（uniopen、Unicard 只算本月）。記帳只存在這支手機的瀏覽器，不會上傳；建議「加入主畫面」使用，換手機前先匯出備份。回饋規則依 2026/11 查詢：uniopen 海外實體 3%＋加碼 8%（每月 500 點）；熊本熊 日本 2.5%＋指定店 6%（每期 NT$500，需登錄）；Unicard UP選 4.5%（加碼 3.5% 每月 5,000 點）；Richart 玩旅刷 3.3%；CUBE 趣旅行 3%、EDION 券 6.7%。皆收 1.5% 國外手續費，實際以銀行為準。</p>`;
+  <p class="buynote">Suica：卡片上填初始餘額；店名打「Suica 儲值」用卡付＝加餘額（不算旅費，但照算卡片回饋，熊本熊 6%），付款選「🚃 Suica」＝扣餘額（算旅費）。卡片上的「還剩」＝上限 − 本月出發前已刷 − 這裡記的帳（uniopen、Unicard 只算本月）。記帳只存在這支手機的瀏覽器，不會上傳；建議「加入主畫面」使用，換手機前先匯出備份。回饋規則依 2026/11 查詢：uniopen 海外實體 3%＋加碼 8%（每月 500 點）；熊本熊 日本 2.5%＋指定店 6%（每期 NT$500，需登錄）；Unicard UP選 4.5%（加碼 3.5% 每月 5,000 點）；Richart 玩旅刷 3.3%；CUBE 趣旅行 3%、EDION 券 6.7%。皆收 1.5% 國外手續費，實際以銀行為準。</p>`;
 }
 const all=()=>{renderRes();renderLog();renderSet();showDate()};
 el.addEventListener('input',e=>{const t=e.target;
