@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T23:00+09:00",
+ "updated": "2026-12-07T23:00+09:00",
  "items": {
   "kairakuen": [],
   "toshogu": [],
@@ -49,11 +49,11 @@
   "pirate": [],
   "mishima": [
    {
-    "t": "Sunset Skywalk 夕陽活動",
-    "d": "15:00 以後入場送原創明信片；10 週年新主塔燈光，天黑後 6 種顏色變換",
-    "when": "11/14–1/24",
+    "t": "Sunset Skywalk 夕陽限定明信片",
+    "d": "期間內 15:00 以後入場者全員送原創夕陽明信片（圖案不可選），配布完畢即止",
+    "when": "11/14–1/24・送完為止",
     "where": "三島 Skywalk",
-    "u": "https://www.at-s.com/life/article/ats/2084801.html"
+    "u": "https://mishima-skywalk.jp/pickup/50305/"
    }
   ],
   "jikkoku": [],
@@ -65,13 +65,6 @@
     "when": "11/12–12/25",
     "where": "DiverCity 2F 節慶廣場",
     "u": "https://mitsui-shopping-park.com/divercity-tokyo/event/3668927.html"
-   },
-   {
-    "t": "UNIQLO PEANUTS（史努比）UT 新作",
-    "d": "史努比圖案：Ｔ恤 6 款各 ¥1,990、運動衫 4 款各 ¥3,990、UV 帽 2 色 ¥1,990",
-    "when": "12/7 發售",
-    "where": "DiverCity 5F UNIQLO",
-    "u": "https://travel.watch.impress.co.jp/docs/news/2160943.html"
    },
    {
     "t": "Disney Store 聖誕系列 2026",
@@ -89,23 +82,15 @@
   "d8s7": [],
   "d8s8": [
    {
-    "t": "寶可夢中心 聖誕活動第 2 彈",
-    "d": "買指定玩偶送「寶可夢 30 週年 logo 貼紙」（售完為止）；新作《ウインド・ウェーブ》玩偶各 ¥2,200",
-    "when": "12/5–1/31",
+    "t": "寶可夢中心 假日活動第 2 彈",
+    "d": "買指定玩偶送 30 週年 logo 貼紙；新作玩偶 ¥2,200；滿 ¥9,000 送球形盒（1 人 1 日 1 個）",
+    "when": "12/5–1/31・送完為止",
     "where": "PARCO 6F ポケモンセンターシブヤ",
     "u": "https://dengekionline.com/article/202611/95429"
    }
   ],
   "d8s9": [],
-  "d8s10": [
-   {
-    "t": "UNIQLO PEANUTS（史努比）UT 新作",
-    "d": "史努比 Ｔ恤 ¥1,990、運動衫 ¥3,990、帽子 ¥1,990；UNIQLO 銀座離有樂町約 300m",
-    "when": "12/7 發售",
-    "where": "UNIQLO 銀座",
-    "u": "https://travel.watch.impress.co.jp/docs/news/2160943.html"
-   }
-  ],
+  "d8s10": [],
   "d8s11": [],
   "narita": [
    {
