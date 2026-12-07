@@ -562,6 +562,11 @@ details.supply .in{padding:0 14px 14px}
 #pay .cc .ft{display:flex;justify-content:space-between;font-size:11px;opacity:.9;position:relative;z-index:1;gap:6px}
 #pay .cc .wn{font-size:11px;background:#ffe3e0;color:#9b1c13;border-radius:6px;padding:2px 6px;margin-top:4px;position:relative;z-index:1}
 #pay .cc.cash{--c:#6b7a8c}
+#pay .cc.suica{--c:#2e9b4a}
+#pay .cc .sinit{display:flex;align-items:center;gap:4px;font-size:11px;position:relative;z-index:1;margin-top:3px}
+#pay .cc .sinit input{width:72px;border:0;border-radius:6px;padding:2px 6px;font:inherit;font-size:12px;font-weight:700;color:#1d4d2a;background:rgba(255,255,255,.9)}
+#pay .po.suicarow .cdot{background:#2e9b4a}
+#pay .tx .mo small.sx{color:#2e9b4a}
 #pay .addcard{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(23,48,79,.07)}
 #pay .addcard #pStore{border-radius:12px}
 #pay .pcur{border-radius:12px}
@@ -1465,7 +1470,7 @@ const CARDS=[
  {id:'rich',name:'台新 Richart',color:'#c8102e'},
  {id:'cube',name:'國泰 CUBE',color:'#1f8a70'},
 ];
-const cardName=id=>id==='cash'?'現金':(CARDS.find(c=>c.id===id)||{name:id}).name;
+const cardName=id=>id==='cash'?'現金':id==='suica'?'Suica':(CARDS.find(c=>c.id===id)||{name:id}).name;
 const DEF={rate:0.21,limits:{uni:0,km:0,cube:0,rich:0,ucard:0},used:{uni:0,km:0,cube:0,rich:0,ucard:0},
   capUsed:{uni8:0,km6:0,edion:0},kmReg:false,cubePlan:true,richL2:true,ucardRate:4.5,log:[],v:2};
 let S;
@@ -1481,6 +1486,13 @@ const spentOn=id=>S.log.filter(x=>x.card===id).reduce((a,x)=>a+x.twd,0);
 const limitLeft=id=>S.limits[id]?S.limits[id]-(S.used[id]||0)-spentOn(id):null;
 const toTWD=y=>Math.round(y*S.rate*1.015);
 const fmt=n=>Math.round(n).toLocaleString();
+// Suica：儲值（店名/分類＝suica，用卡或現金付）會加餘額；用 Suica 付款會扣餘額
+// 旅費只算「真的掏錢」：儲值算進去，Suica 付款不再重複算
+const isTop=x=>x.cat==='suica'&&x.card!=='suica';
+const realTW=x=>x.card==='suica'?0:x.twd;
+const suicaTop=()=>S.log.filter(isTop).reduce((a,x)=>a+(x.jpy||toJPY(x.twd)),0);
+const suicaUsed=()=>S.log.filter(x=>x.card==='suica').reduce((a,x)=>a+(x.jpy||0),0);
+const suicaBal=()=>(+S.suicaInit||0)+suicaTop()-suicaUsed();
 
 function calc(card,cat,twd){
   const n=[];let r=0;const caps={};const add=(p,a)=>{r+=a*p/100};
@@ -1572,7 +1584,7 @@ function renderRes(){
   const rk=CARDS.map(c=>({c,...calc(c.id,cat,base)})).sort((a,b)=>(a.over-b.over)||(b.rate-a.rate));
   if(held)S.log.splice(cur.edit,0,held);
   const ed=cur.edit!=null,was=id=>ed&&held&&held.card===id?' <small style="color:#b26b00">（原本）</small>':'';
-  const b=rk[0],tip=noteFor(cur.store);
+  const b=rk[0],tip=noteFor(cur.store)||(cat==='suica'?`記這筆會把 Suica 餘額加 ¥${fmt(yen||toJPY(twd))}（目前 ¥${fmt(suicaBal())}）`:'');
   const lg=+cur.jpy>0;
   $('pRes').innerHTML=`<div class="rec"><div class="rcat">🔎 辨識為 <select id="pCat">${Object.entries(CATS).map(([k,[e,t]])=>`<option value="${k}" ${k===cat?'selected':''}>${e} ${t}</option>`).join('')}</select></div>
    ${tip?`<div class="ptip">💡 ${tip}</div>`:''}
@@ -1581,26 +1593,28 @@ function renderRes(){
      <details class="pbm"><summary>結帳注意</summary><p>📌 ${REMTXT[b.c.id]}<br>💴 店員問幣別一律選「日圓」，選台幣（DCC）會多收匯差</p></details>
      ${lg?`<button class="plog big" data-card="${b.c.id}">${ed?'儲存修改（用這張）':'刷了，記一筆'}<span>回饋約 NT$${fmt(b.reward)}</span></button>`:'<div class="pbn" style="color:var(--muted)">輸入金額後就能直接記帳</div>'}</div>
    <div class="pothers"><div class="poh">其他付款方式</div>${rk.slice(1).map(r=>`<div class="po ${r.over?'over':''}"><span class="cdot" style="background:${r.c.color}"></span><b>${r.c.name}${was(r.c.id)}</b><em>${r.rate.toFixed(1)}%</em>${lg?`<button class="plog sm" data-card="${r.c.id}">${ed?'存':'記'}</button>`:'<span></span>'}<small>${r.notes.join('・')}</small></div>`).join('')}
+     ${cat==='suica'?'':(()=>{const bal=suicaBal()+(held&&held.card==='suica'?held.jpy||0:0),need=yen||toJPY(twd),low=lg&&need>bal;
+       return `<div class="po suicarow ${low?'over':''}"><span class="cdot"></span><b>🚃 Suica${was('suica')}</b><em style="color:var(--muted)">0%</em>${lg?`<button class="plog sm" data-card="suica">${ed?'存':'記'}</button>`:'<span></span>'}<small>${low?`❗ 餘額只剩 ¥${fmt(bal)}，不夠`:`從餘額扣・剩 ¥${fmt(bal)}${lg?` → ¥${fmt(bal-need)}`:''}`}</small></div>`})()}
      <div class="po cashrow"><span class="cdot"></span><b>💴 付現金${was('cash')}</b><em style="color:var(--muted)">0%</em>${lg?`<button class="plog sm" data-card="cash">${ed?'存':'記'}</button>`:'<span></span>'}<small>不刷卡，只記帳</small></div></div></div>`;
   $('pEdit').innerHTML=ed&&held?`<div class="pedit">✏️ <b>編輯中：${held.place||'（未命名）'}</b><button id="pEditX">取消</button></div>`:'';
 }
 let filt=null;
 const WD='日一二三四五六';
 function renderLog(){renderQuota();
-  const tot=S.log.reduce((a,x)=>a+x.twd,0),rew=S.log.reduce((a,x)=>a+x.reward,0),ty=S.log.reduce((a,x)=>a+(x.jpy||0),0);
-  const TR=S.log.filter(isTrip),tt=TR.reduce((a,x)=>a+x.twd,0),tj=TR.reduce((a,x)=>a+(x.jpy||0),0),oth=tot-tt;
+  const tot=S.log.reduce((a,x)=>a+realTW(x),0),rew=S.log.reduce((a,x)=>a+x.reward,0);
+  const TR=S.log.filter(x=>isTrip(x)&&x.card!=='suica'),tt=TR.reduce((a,x)=>a+x.twd,0),tj=TR.reduce((a,x)=>a+(x.jpy||0),0),oth=tot-tt;
   $('pHero').innerHTML=`<div class="hero"><div class="l">✈️ 這趟旅費（12/5–12/12，刷卡＋現金）</div><div class="big"><small>NT$</small>${fmt(tt)}</div>
     <div class="row"><div><b>¥${fmt(tj)}</b><span>旅費日幣</span></div><div><b class="g">+${fmt(rew)}</b><span>預估回饋 NT$</span></div><div><b class="o">${fmt(oth)}</b><span>🏠 非旅費 NT$</span></div></div></div>`;
   const L0=S.log.map((x,i)=>[x,i]).filter(([x])=>!filt||x.card===filt);
   $('pFilt').innerHTML=filt?`<button class="fchip" id="fClr">只看 ${cardName(filt)} ✕</button>`:'';
   const byDay={};L0.forEach(p=>{(byDay[p[0].date]=byDay[p[0].date]||[]).push(p)});
-  $('pLog').innerHTML=(Object.keys(byDay).sort().reverse().map(d=>{const L=byDay[d];const LT=L.filter(([x])=>isTrip(x)),sn=LT.reduce((a,[x])=>a+x.twd,0),st=LT.reduce((a,[x])=>a+(x.jpy||0),0),so=L.reduce((a,[x])=>a+x.twd,0)-sn;
+  $('pLog').innerHTML=(Object.keys(byDay).sort().reverse().map(d=>{const L=byDay[d];const LT=L.filter(([x])=>isTrip(x)&&x.card!=='suica'),sn=LT.reduce((a,[x])=>a+x.twd,0),st=LT.reduce((a,[x])=>a+(x.jpy||0),0),so=L.reduce((a,[x])=>a+realTW(x),0)-sn;
      const wd=WD[new Date(d+'T00:00:00').getDay()];
      return `<div class="dg"><div class="dh"><span><b>${d.slice(5).replace('-','/')}</b>週${wd}</span><em>${sn?`${st?`¥${fmt(st)}・`:''}NT$${fmt(sn)}`:''}${so?`<small style="color:#9a8a72;font-weight:500"> ${sn?'＋':''}🏠${fmt(so)}</small>`:''}</em></div>`+
-      L.slice().reverse().map(([x,i])=>{const c=CARDS.find(c=>c.id===x.card)||{color:'#6b7a8c'};
-       const tp=isTrip(x);return `<div class="tx ${tp?'':'home'} ${cur.edit===i?'editing':''}" data-ei="${i}" style="--c:${c.color}"><div class="ic">${x.card==='cash'?'💴':(CATS[x.cat]||['🛍️'])[0]}</div>
+      L.slice().reverse().map(([x,i])=>{const c=CARDS.find(c=>c.id===x.card)||{color:x.card==='suica'?'#2e9b4a':'#6b7a8c'};
+       const tp=isTrip(x);return `<div class="tx ${tp?'':'home'} ${cur.edit===i?'editing':''}" data-ei="${i}" style="--c:${c.color}"><div class="ic">${x.card==='cash'?'💴':x.card==='suica'?'🚃':(CATS[x.cat]||['🛍️'])[0]}</div>
         <div class="nm"><b>${x.place||CATS[x.cat][1]}</b><small><span class="cdot" style="background:${c.color}"></span>${cardName(x.card)}<button class="tg ${tp?'trip':'home'}" data-tg="${i}">${tp?'✈️ 旅費':'🏠 非旅費'}</button><label class="dtw">改日期<input type="date" class="lidt" data-di="${i}" value="${x.date}"></label></small></div>
-        <div class="mo">${x.jpy?`<b>¥${fmt(x.jpy)}</b><small>NT$${fmt(x.twd)}</small>`:`<b>NT$${fmt(x.twd)}</b>`}${x.reward?`<small class="rw">+${fmt(x.reward)} 回饋</small>`:''}</div>
+        <div class="mo">${x.jpy?`<b>¥${fmt(x.jpy)}</b><small>NT$${fmt(x.twd)}</small>`:`<b>NT$${fmt(x.twd)}</b>`}${x.reward?`<small class="rw">+${fmt(x.reward)} 回饋</small>`:''}${x.card==='suica'?'<small class="sx">Suica 扣款・不重複算</small>':isTop(x)?'<small class="sx">＋Suica 餘額</small>':''}</div>
         <button class="del" data-i="${i}" aria-label="刪除">✕</button></div>`}).join('')+'</div>'}).join(''))
    ||`<div class="empty">${filt?'這張卡還沒有紀錄':'還沒有紀錄<br>上面輸入店名和金額，按「刷了，記一筆」'}</div>`;
   $('pLog').insertAdjacentHTML('beforeend','<p class="pnote">點一筆帳就能編輯（金額、店名、卡、日期、旅費）</p>');
@@ -1618,6 +1632,12 @@ function renderQuota(){
      ${lim!==null?`<div class="ft"><span>信用額度剩 NT$${fmt(lim)}</span></div>`:''}
      ${warn?`<div class="wn">⚠️ ${warn}</div>`:''}</div>`};
   const cash=S.log.filter(x=>x.card==='cash');
+  const sb=suicaBal(),sin=(+S.suicaInit||0)+suicaTop();
+  const suicaTile=`<div class="cc suica ${filt==='suica'?'on':filt?'dim':''}" data-f="suica"><div class="t"><b>🚃 Suica</b><i>餘額</i></div><div class="chip" style="opacity:0"></div>
+     <div class="lbl">目前餘額</div><div class="amt2">¥${fmt(sb)}</div><div class="bar2"><i style="width:${sin?Math.max(0,Math.min(100,sb/sin*100)):0}%"></i></div>
+     <div class="ft"><span>儲值 ¥${fmt(suicaTop())}</span><span>已用 ¥${fmt(suicaUsed())}</span></div>
+     <label class="sinit">初始餘額 ¥<input id="sInit" type="number" inputmode="numeric" placeholder="0" value="${S.suicaInit||''}"></label>
+     ${sb<0?'<div class="wn">餘額變負的，檢查初始餘額或補記儲值</div>':''}</div>`;
   $('pQuota').innerHTML=
    tile(C('uni'),'11%','加碼 8% 還剩','uni8','用完剩 3%')+
    tile(C('km'),'8.5%','指定店加碼 6% 還剩','km6','用完剩 2.5%',S.kmReg?'':'還沒登錄活動')+
@@ -1626,7 +1646,7 @@ function renderQuota(){
    tile(C('cube'),'3%','趣旅行・EDION 加碼還剩 NT$'+fmt(capLeft('edion')),'','一般消費沒列上限',S.cubePlan?'':'App 沒切趣旅行')+
    `<div class="cc cash ${filt==='cash'?'on':filt?'dim':''}" data-f="cash"><div class="t"><b>💴 現金</b><i>0%</i></div><div class="chip" style="opacity:0"></div>
      <div class="lbl">本趟現金支出</div><div class="amt2">¥${fmt(cash.reduce((a,x)=>a+(x.jpy||0),0))}</div><div class="bar2" style="opacity:0"></div>
-     <div class="ft"><span>${cash.length} 筆</span><span>NT$${fmt(cash.reduce((a,x)=>a+x.twd,0))}</span></div></div>`;
+     <div class="ft"><span>${cash.length} 筆</span><span>NT$${fmt(cash.reduce((a,x)=>a+x.twd,0))}</span></div></div>`+suicaTile;
 }
 function renderSet(){
   $('pSet').innerHTML=`<div class="setg">${CARDS.map(c=>`<div class="st"><b><span class="cdot" style="background:${c.color}"></span>${c.name}</b><label>信用額度 NT$<input data-lim="${c.id}" type="number" inputmode="numeric" value="${S.limits[c.id]||''}"></label><label>出發前已用 NT$<input data-used="${c.id}" type="number" inputmode="numeric" value="${S.used[c.id]||''}"></label></div>`).join('')}</div>
@@ -1636,7 +1656,7 @@ function renderSet(){
    <label>匯率（1 日圓＝台幣）<input id="oRate" type="number" step="0.0001" value="${S.rate}"></label>
   </div>
   <div class="btns"><button class="btn" id="expBtn">匯出備份</button><label class="btn">匯入備份<input id="impF" type="file" accept=".json" hidden></label><button class="btn" id="clrBtn" style="background:#8a97a8">清除記帳</button></div>
-  <p class="buynote">卡片上的「還剩」＝上限 − 本月出發前已刷 − 這裡記的帳（uniopen、Unicard 只算本月）。記帳只存在這支手機的瀏覽器，不會上傳；建議「加入主畫面」使用，換手機前先匯出備份。回饋規則依 2026/11 查詢：uniopen 海外實體 3%＋加碼 8%（每月 500 點）；熊本熊 日本 2.5%＋指定店 6%（每期 NT$500，需登錄）；Unicard UP選 4.5%（加碼 3.5% 每月 5,000 點）；Richart 玩旅刷 3.3%；CUBE 趣旅行 3%、EDION 券 6.7%。皆收 1.5% 國外手續費，實際以銀行為準。</p>`;
+  <p class="buynote">Suica：卡片上填初始餘額；店名打「Suica 儲值」用卡付＝加餘額（算旅費、熊本熊 6%），付款選「🚃 Suica」＝扣餘額（已在儲值時算過，不重複算旅費）。卡片上的「還剩」＝上限 − 本月出發前已刷 − 這裡記的帳（uniopen、Unicard 只算本月）。記帳只存在這支手機的瀏覽器，不會上傳；建議「加入主畫面」使用，換手機前先匯出備份。回饋規則依 2026/11 查詢：uniopen 海外實體 3%＋加碼 8%（每月 500 點）；熊本熊 日本 2.5%＋指定店 6%（每期 NT$500，需登錄）；Unicard UP選 4.5%（加碼 3.5% 每月 5,000 點）；Richart 玩旅刷 3.3%；CUBE 趣旅行 3%、EDION 券 6.7%。皆收 1.5% 國外手續費，實際以銀行為準。</p>`;
 }
 const all=()=>{renderRes();renderLog();renderSet();showDate()};
 el.addEventListener('input',e=>{const t=e.target;
@@ -1648,10 +1668,12 @@ el.addEventListener('input',e=>{const t=e.target;
   if(t.id==='oRate'){S.rate=+t.value||S.rate;S.rateManual=true;save();return}
   if(t.id==='cU'){S.capUsed.uni8=+t.value||0;save();return}
   if(t.id==='cK'){S.capUsed.km6=+t.value||0;save();return}
-  if(t.id==='cC'){S.capUsed.uc35=+t.value||0;save();return}});
+  if(t.id==='cC'){S.capUsed.uc35=+t.value||0;save();return}
+  if(t.id==='sInit'){S.suicaInit=+t.value||0;save();return}});
 el.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.rem){const it=REM.find(r=>r[0]===t.dataset.rem);if(it[1])S[it[1]]=t.checked;else S.chk[it[0]]=t.checked;save();renderRem();renderRes();renderSet();return}
   if(t.id==='pCat'){cur.cat=t.value;renderRes();return}
+  if(t.id==='sInit'){renderQuota();renderRes();return}
   if(t.id==='pDate'){cur.date=t.value||todayStr();cur.trip=inTrip(cur.date);showDate();return}
   if(t.dataset.di){if(t.value){S.log[+t.dataset.di].date=t.value;save();renderLog()}return}
   if(t.id==='oKm'){S.kmReg=t.checked;save();renderRes();renderRem();return}
@@ -1659,7 +1681,7 @@ el.addEventListener('change',e=>{const t=e.target;
   if(t.id==='oRich'){S.richL2=t.checked;save();renderRes();renderRem();return}
   if(t.dataset.lim||t.dataset.used||['oUc','oRate','cU','cK','cC'].includes(t.id)){renderRes();renderLog();return}
   if(t.id==='impF'&&t.files[0]){t.files[0].text().then(x=>{try{S=Object.assign({},DEF,JSON.parse(x));save();all()}catch(_){alert('檔案格式不對')}})}});
-el.addEventListener('click',e=>{const cc=e.target.closest('.cc');if(cc){filt=filt===cc.dataset.f?null:cc.dataset.f;renderLog();if(filt)$('pLog').scrollIntoView({behavior:'smooth',block:'start'});return}
+el.addEventListener('click',e=>{const cc=e.target.closest('.cc');if(cc&&e.target.closest('label,input'))return;if(cc){filt=filt===cc.dataset.f?null:cc.dataset.f;renderLog();if(filt)$('pLog').scrollIntoView({behavior:'smooth',block:'start'});return}
   const tx=e.target.closest('#pay .tx[data-ei]');
   if(tx&&!e.target.closest('button,label,input')){const i=+tx.dataset.ei,x=S.log[i];
     cur={store:x.place||'',jpy:String(x.jpy||x.twd),cat:x.cat,cur:x.jpy?'jpy':'twd',date:x.date,trip:isTrip(x),edit:i};
@@ -1674,8 +1696,10 @@ el.addEventListener('click',e=>{const cc=e.target.closest('.cc');if(cc){filt=fil
   if(b.dataset.tg){const x=S.log[+b.dataset.tg];x.trip=!isTrip(x);save();renderLog();return}
   if(b.classList.contains('plog')){const {yen,twd}=amt();if(!twd)return;const cat=cur.cat||guess(cur.store),ed=cur.edit;
     if(ed!=null)S.log.splice(ed,1);
-    const r=b.dataset.card==='cash'?{reward:0,caps:{}}:calc(b.dataset.card,cat,twd);
-    const o={date:cur.date||todayStr(),place:cur.store.trim(),cat,jpy:yen||null,twd,card:b.dataset.card,reward:r.reward,caps:r.caps,trip:cur.trip};
+    const nc=b.dataset.card==='cash'||b.dataset.card==='suica';
+    const r=nc?{reward:0,caps:{}}:calc(b.dataset.card,cat,twd);
+    let jy=yen||null,tw=twd;if(b.dataset.card==='suica'){jy=jy||toJPY(twd)}if(nc&&jy)tw=Math.round(jy*S.rate);
+    const o={date:cur.date||todayStr(),place:cur.store.trim(),cat,jpy:jy,twd:tw,card:b.dataset.card,reward:r.reward,caps:r.caps,trip:cur.trip};
     if(ed!=null)S.log.splice(ed,0,o);else S.log.push(o);save();
     cur={store:'',jpy:'',cat:null,cur:'jpy',date:ed!=null?todayStr():cur.date,trip:ed!=null?inTrip(todayStr()):cur.trip};showDate();$('pStore').value='';$('pJpy').value='';renderRes();renderLog();
     $('pLog').scrollIntoView({behavior:'smooth',block:'start'});return}
