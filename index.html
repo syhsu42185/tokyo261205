@@ -995,8 +995,8 @@ const DAYS=[
  spots:[
   {name:'小田原城址公園',sub:'戰國北條氏的根據地',scene:'odawara',ll:[35.2510,139.1535],q:'小田原城址公園',desc:'今天不登天守閣，在公園內看白色天守和護城河。',kv:[['必吃','小田原魚板（かまぼこ）'],['必買','魚板、小田原梅干'],['必拍','天守閣外觀＋松樹'],['注意','下車參觀時間有限，先拍再逛']]},
   {name:'免稅店',sub:'約 1 小時',scene:'dutyfree',noNum:true,desc:'藥妝、電器、伴手禮一次買。',kv:[['注意','先比價再買；備好護照']]},
-  {name:'台場 DiverCity Tokyo Plaza',sub:'台場購物中心',scene:'odaiba',mall:'dc',ll:[35.6251,139.7756],q:'ダイバーシティ東京 プラザ',desc:'大型購物中心，有美食街和許多日系品牌。',kv:[['注意','<span class="warn">實物大獨角獸鋼彈已在 2026/8/31 結束展示</span>，現場看不到了'],['必拍','台場夜景，彩虹橋要另外走到海濱公園'],['必逛','館內商店、美食街']]}],
- banner:['明天自由活動','Day 8 的潮流路線從萬豪 09:00 出發，今晚先把行李打包好、退房物品整理好，並跟領隊確認明天往成田的專車集合時間。<br>💡 想今晚先逛澀谷（PARCO、mont-bell 開到 21:00），看 <a href="#v2">V2 方案</a>。'],
+  {name:'台場 DiverCity Tokyo Plaza',sub:'台場購物中心',scene:'odaiba',mall:'dc',ll:[35.6251,139.7756],q:'ダイバーシティ東京 プラザ',desc:'大型購物中心，有美食街和許多日系品牌。',kv:[['注意','<span class="warn">實物大獨角獸鋼彈已在 2026/8/31 結束展示</span>，現場看不到了'],['必拍','台場夜景，彩虹橋要另外走到海濱公園'],['必逛','館內商店、美食街'],['NIKE','4F 直營店，平日 11:00–20:00。想找 <b>Nike Mind 001</b>（¥13,200）先問有沒有你的尺寸（電話看 Google 地圖）']]}],
+ banner:['今晚：澀谷自由行','19:00 跟車回飯店放東西 → 接駁車／步行到品川、山手線到澀谷 → <b>19:40–21:00 澀谷 PARCO</b>（HUMAN MADE、寶可夢中心、Nintendo、SHIRO）＋ <b>mont-bell</b> → 約 21:30 回飯店打包。每站細節看 <a href="#d8">D8 頁上方「12/11 晚上」</a>。明天 08:00 出發，記得跟領隊確認往成田的專車集合時間。'],
  supply:{note:'飯店在坡上，買完回程是上坡',rows:[['全家','北品川 4 丁目（就在飯店旁）','約 50m','7:00–23:00','ファミリーマート 北品川四丁目店'],['7-11','北品川 1 丁目店','約 450m','7:00–23:00','セブンイレブン 北品川1丁目店'],['Lawson','東五反田 2 丁目店','約 1.1km','24 小時','ローソン 東五反田二丁目店'],['超市','Maruetsu Petit 北品川店','約 350m','9:00–22:00','マルエツプチ 北品川店'],['超市','My Basket 北品川 1 丁目店','約 400m','7:00–24:00','まいばすけっと 北品川1丁目店']]}},
 ];
 
@@ -1007,7 +1007,7 @@ const D8={d:8,date:'12/12（六）· 08:00 – 16:00',title:'東京特種兵 1 �
   {k:'02',t:'08:50–09:45',name:'FAMIMA PARK 麻布台',stay:'待 55 分',ll:[35.6608,139.7412],q:'FAMIMA PARK 麻布台',nx:'電車約 20 分到表參道 → 青山咖啡 → 沿表參道步行約 15 分（見上方建議）',p:'全家第一間旗艦店，NIGO 監修，2026/7 開幕；神谷町站步行 1 分、6:00–翌 1:00、可免稅。<b>必買</b> 限定 T 恤、丹寧外套、托特包、F 字造型「アミマ」娃娃　<b>必喝</b> 世界冠軍咖啡師粕谷哲聯名限定咖啡（有試衣間）',art:()=>store('FAMIMA PARK','#1f7a43','☕','NIGO')},
   {k:'03',t:'11:00–11:25',name:'HUMAN MADE TOKYO',stay:'待 25 分',ll:[35.6705,139.7058],q:'HUMAN MADE TOKYO 明治通り',nx:'步行約 6 分',p:'品牌第一間旗艦店，2026/9/26 開幕，明治通り上 3 層樓、獅子主題。<b>必買</b> 品牌首款球鞋 DUCK KICK、旗艦限定款；掃商品 QR 碼用手機下單',art:()=>store('HUMAN MADE TOKYO','#b8352f','🦁','♥ 3F')},
   {k:'04',t:'11:31–11:51',name:'HUMAN MADE 原宿',stay:'待 20 分',ll:[35.6693,139.7046],q:'HUMAN MADE 原宿',nx:'步行約 1 分（約 60m）',p:'照路線圖排的原宿店；原宿一帶有不只一間 HUMAN MADE，出發前用 Google Maps 確認是哪一間',art:()=>store('HUMAN MADE','#c8413b','♥')},
-  {k:'05',t:'11:53–12:16',name:'NIKE HARAJUKU',stay:'待 23 分',ll:[35.66935,139.70404],q:'NIKE HARAJUKU 原宿クエスト',nx:'沿表參道步行約 5 分（會經過 Kiddy Land）',p:'2025/9 搬到神宮前 1-13-14「原宿クエスト」重新開幕，1F–3F 共 3 層，每天 10:00–21:00；原宿站、明治神宮前站都約 2 分。可用 Nike App 掃商品條碼查尺寸庫存',art:()=>store('NIKE HARAJUKU','#111','✔️','3F')},
+  {k:'05',t:'11:53–12:16',name:'NIKE HARAJUKU',stay:'待 23 分',ll:[35.66935,139.70404],q:'NIKE HARAJUKU 原宿クエスト',nx:'沿表參道步行約 5 分（會經過 Kiddy Land）',p:'2025/9 搬到神宮前 1-13-14「原宿クエスト」重新開幕，1F–3F 共 3 層，每天 10:00–21:00；原宿站、明治神宮前站都約 2 分。可用 Nike App 掃商品條碼查尺寸庫存。<b>Nike Mind 001</b>（¥13,200）查不到門市庫存，出發前打電話（看 Google 地圖）問尺寸；12/11 DiverCity 4F 的 NIKE 也可以先問',art:()=>store('NIKE HARAJUKU','#111','✔️','3F')},
   {k:'06',t:'12:21–12:44',name:'lululemon 原宿',stay:'待 23 分',ll:[35.6680,139.7072],q:'lululemon 原宿',nx:'步行約 5 分',p:'日本第一間全球旗艦店，2026/8/19 開幕，表參道旁、2 層樓約 1,220㎡，10:30–20:00。<b>原宿限定</b> Everywhere 腰包壓印、Back to Life 水壺刻字服務',art:()=>store('lululemon','#9b2335','🧘','FLAGSHIP')},
   {k:'07',t:'12:49–13:07',name:'ADERERROR Tokyo Space',stay:'待 18 分',ll:[35.6669,139.7094],q:'ADERERROR Tokyo Space 表参道',nx:'步行約 2 分',p:'品牌第一間全球旗艦（表參道，11:00–21:00），巨型蝸牛和種子裝置打造的「Continuum」空間，本身就很好拍',art:()=>store('ADERERROR','#2f62c9','🐌','Continuum')},
   {k:'08',t:'13:09–13:27',name:'Stüssy 原宿 Chapter',stay:'待 18 分',ll:[35.6694,139.7065],q:'Stussy 原宿 Chapter',nx:'建議沿明治通り步行約 15–18 分（約 1.1km，順路店最多）；不想走可搭電車',p:'原宿旗艦店，有只在這裡賣的限定商品',art:()=>store('STÜSSY','#1c1c1c','🎲','限定')},
@@ -1201,7 +1201,7 @@ const V2=(()=>{const O=D8.stops,c=(j,o)=>Object.assign({},O[j],o);
   c(4,{k:'05',t:'11:53–12:20',stay:'待 27 分',fk:4,ni:4}),
   c(5,{k:'06',t:'12:25–12:55',stay:'待 30 分',fk:5,ni:5}),
   c(6,{k:'07',t:'13:00–13:25',stay:'待 25 分',fk:6,ni:6}),
-  c(7,{k:'08',t:'13:27–13:50',stay:'待 23 分',fk:7,ni:7,nalong:false,
+  c(7,{k:'08',t:'13:27–13:50',stay:'待 23 分',fk:7,ni:7,alongH:'🚶 往澀谷方向的店（今天不順路；KITH、Aesop、Café Kitsuné 開到 21:00，可以 12/11 晚上從 PARCO 走過去）',
    nx:'步行約 3 分到明治神宮前站 → 千代田線到日比谷約 11 分 → 步行約 3 分到阪急メンズ東京（約 14:10 到）'}),
   c(10,{k:'09',t:'14:10–14:40',stay:'待 30 分',fk:10,
    p:'阪急メンズ東京 6F，2025/10 開幕，蜘蛛為靈感的店面設計；週六 11:00–20:00。逛完直接往銀座走',
@@ -1211,12 +1211,12 @@ const V2=(()=>{const O=D8.stops,c=(j,o)=>Object.assign({},O[j],o);
    nx:'<b>15:20 前出發</b> → 步行約 5 分到 JR 有樂町站 → 品川約 11 分 → 步行約 12 分回飯店',
    art:()=>store('GINZA','#8a6d3b','🛍️','自由逛')},
   c(11,{k:'終'})];
- return {d:8,date:'12/12（六）· 08:00 – 16:00',title:'V2：前一晚先逛澀谷，今天改加銀座',short:'V2 方案：12/11 晚上澀谷＋12/12 原宿→銀座',
+ return {d:8,date:'12/12（六）· 08:00 – 16:00',title:'東京潮流朝聖：原宿 → 有樂町・銀座',short:'東京潮流朝聖 08:00–16:00 → 成田（澀谷 12/11 晚上先逛）',
   sub:'12/11 晚上：飯店 → 澀谷 PARCO → mont-bell｜12/12：麻布台 → 原宿 → 有樂町 → 銀座',eve,stops,
   tips:[['前一晚先逛澀谷','12/11 晚上 19:40–21:00 先逛 PARCO、mont-bell，今天不去澀谷，原宿每站多 5–7 分'],
    ['午餐','早上在青山咖啡廳吃早午餐，或 14:45 銀座段吃（午餐代金 ¥2,000）'],
    ['15:20 一定要走','15:20 前從有樂町站出發，才趕得上 16:00 回飯店'],
-   ['免稅','帶護照，同店同日購物滿 ¥5,000（未稅）']]};
+   ['免稅','帶護照，同店同日購物滿 ¥5,000（未稅）'],['週六人潮多','排隊超過預估就果斷跳下一站'],['最晚 16:00 回飯店','專車集合時間以領隊公告為準']]};
 })();
 const D8CHLL={"8": [["ポケモンセンターシブヤ", "渋谷 PARCO 6F", 35.66193, 139.69875, "pk"]]};
 const mTxt=m=>m<1000?Math.round(m/10)*10+'m':(m/1000).toFixed(1)+'km',wMin=m=>Math.max(1,Math.round(m*1.3/80));
@@ -1250,7 +1250,7 @@ const legHTML=(day,i)=>{const S=day.spots,nx=S[i+1],h=HOTELS[day.hotel],L_=(LEGS
   return `<div class="leg">➡️ 下一站：<b>${to}</b>${L_?`｜約 ${L_[0]}km・車程約 ${L_[1]} 分（估算，遊覽車可能更久）`:''}<br><span>🛍️ 店家　⛩️ 御朱印　🐹／🔴 Chiikawa・Pokémon・ポケふた｜點圖示看距離</span></div>`};
 const ABC='ABCDEFGHIJKLMNOP';
 const nearHTML=(i,s={})=>{const L=(D8NEAR[i]||[]).filter(x=>!(s.nskip||[]).includes(x[0])&&!(s.nalong===false&&x[7]==='along'));if(!L.length)return '';
-  return `<div class="near"><div class="h">${i===1?'☕ 11:00 前可選（HUMAN MADE TOKYO 11:00 開）':'🧭 順路可加（你有興趣的店）'}</div>${i===1?MORNING:''}${L.map(([n,p,q,st,la,lo,ap,how,mm,dt],j)=>`${how==='along'&&(j===0||L[j-1][7]!=='along')?'<div class="h2">🚶 往澀谷 PARCO 沿途（明治通り → 宮下公園，依走的順序）</div>':''}<a href="${G(q)}" target="_blank" rel="noopener"><span class="ndot">${ABC[j]}</span><b>${n}</b><em class="${st}">${st==='ok'?'已查證':'出發前確認'}</em>${ap?'<em class="ap">位置約略</em>':''}<small class="wk">🚶 ${howTxt(how,mm,dt)}</small><small>${p}</small></a>`).join('')}</div>`};
+  return `<div class="near"><div class="h">${i===1?'☕ 11:00 前可選（HUMAN MADE TOKYO 11:00 開）':'🧭 順路可加（你有興趣的店）'}</div>${i===1?MORNING:''}${L.map(([n,p,q,st,la,lo,ap,how,mm,dt],j)=>`${how==='along'&&(j===0||L[j-1][7]!=='along')?`<div class="h2">${s.alongH||'🚶 往澀谷 PARCO 沿途（明治通り → 宮下公園，依走的順序）'}</div>`:''}<a href="${G(q)}" target="_blank" rel="noopener"><span class="ndot">${ABC[j]}</span><b>${n}</b><em class="${st}">${st==='ok'?'已查證':'出發前確認'}</em>${ap?'<em class="ap">位置約略</em>':''}<small class="wk">🚶 ${howTxt(how,mm,dt)}</small><small>${p}</small></a>`).join('')}</div>`};
 /* 每站小地圖：這站 → 下一站＋順路店 */
 function stopMap(el,i,S=D8.stops){
   const a=S[i],b=S[i+1],ni=a.ni!==undefined?a.ni:(S===D8.stops?i:null),m=L.map(el,Object.assign({},mapOpts,{zoomControl:false}));tiles().addTo(m);
@@ -1324,7 +1324,7 @@ function show(key){
   if(!v.done){v.done=true;v.init&&v.init(v)}else v.maps.forEach(m=>m.invalidateSize());
 }
 const pager=(prev,next)=>`<nav class="pager">${prev?`<a href="#${prev[0]}"><small>上一頁</small>‹ ${prev[1]}</a>`:'<a class="none"></a>'}${next?`<a class="nx" href="#${next[0]}"><small>下一頁</small>${next[1]} ›</a>`:'<a class="none"></a>'}</nav>`;
-const ORDER=[['overview','總覽'],...DAYS.map(d=>['d'+d.d,'D'+d.d+' '+d.date.slice(0,5)]),['d8','D8 12/12'],['v2','V2 方案'],['tips','須知'],['buy','必買'],['pay','刷卡']];
+const ORDER=[['overview','總覽'],...DAYS.map(d=>['d'+d.d,'D'+d.d+' '+d.date.slice(0,5)]),['d8','D8 12/12'],['v2','D8 原版'],['tips','須知'],['buy','必買'],['pay','刷卡']];
 const nb=k=>{const i=ORDER.findIndex(o=>o[0]===k);return [ORDER[i-1],ORDER[i+1]]};
 
 /* 總覽 */
@@ -1395,8 +1395,8 @@ DAYS.forEach(day=>{
 
 /* Day 8（原版＋V2 共用） */
 function mkD8(d,key,chip,chipSub,hh){
-  const [pv,nx]=nb(key),isO=key==='d8';
-  ovl.insertAdjacentHTML('beforeend',`<a href="#${key}"><span class="dd" style="color:var(--red)">${chip}<small>${chipSub}</small></span><span><span class="ss">${d.short}</span><br><span class="hh">${hh}</span>${isO?'<span class="ow" data-d="8"></span>':''}</span><span class="ar">›</span></a>`);
+  const [pv,nx]=nb(key),isO=d===D8;
+  ovl.insertAdjacentHTML('beforeend',`<a href="#${key}"><span class="dd" style="color:var(--red)">${chip}<small>${chipSub}</small></span><span><span class="ss">${d.short}</span><br><span class="hh">${hh}</span>${key==='d8'?'<span class="ow" data-d="8"></span>':''}</span><span class="ar">›</span></a>`);
   const el=document.createElement('div');el.className='view';el.id=key;
   const li=(s,i,pre,L)=>{const ni=s.ni!==undefined?s.ni:(isO?i:null),fk=s.fk!==undefined?s.fk:(isO?i:null);
     return `<li class="stop" id="${pre}${i}" data-i="${i}"><div class="b">
@@ -1407,7 +1407,7 @@ function mkD8(d,key,chip,chipSub,hh){
   const eve=d.eve||[];
   el.innerHTML=`<div class="wrap">
    <div class="dayhead"><div class="daytag">${isO?'DAY 8':'DAY 7 晚 ＋ DAY 8 · V2'} · ${d.date}</div><h2>${d.title}</h2><div class="meals">${d.sub}</div><div class="wx" data-d="8"></div>${mealHTML(8)}${classHTML(8)}</div>
-   ${isO?'<div class="banner"><b>另有 V2 方案</b>12/11 晚上從台場回飯店後先去澀谷，12/12 就不用去澀谷、下午多出銀座時間。<a href="#v2">看 V2 →</a></div>':'<div class="banner"><b>跟原版差在哪</b>澀谷 PARCO、mont-bell 移到 12/11（五）晚上（都開到 21:00）；12/12 原宿每站多待一點，Stüssy 後直接搭千代田線去有樂町，再加回銀座自由逛。<a href="#d8">看原版 →</a></div>'}
+   ${isO?'<div class="banner"><b>這是原版（備案）</b>12/12 一天走完 12 站、含澀谷。現在採用的是 12/11 晚上先逛澀谷的版本。<a href="#d8">回現行版 →</a></div>':'<div class="banner"><b>現行版</b>澀谷 PARCO、mont-bell 移到 12/11（五）晚上（都開到 21:00）；12/12 原宿每站多待一點，Stüssy 後直接搭千代田線去有樂町，再加回銀座自由逛。原本 12 站的店全部都還在。<a href="#v2">看原版（備案）→</a></div>'}
    ${eve.length?`<h3 class="sec">🌙 12/11（五）晚上：澀谷</h3><p style="font-size:12.5px;color:var(--muted);margin:2px 2px 8px">在 Aqua City 吃完居酒屋，先跟車回飯店（約 19:00）再出門。要直接在台場解散也行，但只早 20–30 分到澀谷，還要提著戰利品，並先跟領隊講好。</p>
    <ol class="stops">${eve.map((s,i)=>li(s,i,key+'e',eve)).join('')}</ol>
    <h3 class="sec">☀️ 12/12（六）</h3>`:''}
@@ -1426,8 +1426,8 @@ function mkD8(d,key,chip,chipSub,hh){
     v.maps.push(routeMap(el.querySelector('.map'),pts,i=>{const li=stops[i];li.classList.add('open','flash');goTo(li);setTimeout(()=>li.classList.remove('flash'),1500)}));
   },'d8');
 }
-mkD8(D8,'d8','D8','12/12','夜機返台');
-mkD8(V2,'v2','V2','7晚+8','原版的替代方案');
+mkD8(V2,'d8','D8','12/12','夜機返台');
+mkD8(D8,'v2','D8 原版','備案','原本一天 12 站的版本');
 addView('tips','須知','',document.getElementById('tips'));
 document.getElementById('gslist').innerHTML=[...DAYS.flatMap(d=>d.spots.filter(s=>s.gs).flatMap(s=>s.gs.map(g=>gsCard(g,d.d)))),...GOSHUIN_EXTRA.map(([d,...g])=>gsCard(g,d))].join('');
 const CHALL=[...DAYS.flatMap(d=>d.spots.filter(s=>s.ch).flatMap(s=>s.ch.map(c=>[d.d,c]))),...Object.entries(D8CH).flatMap(([i,a])=>a.map(c=>[8,c]))];
@@ -1568,8 +1568,8 @@ const TODAY={
  3:['伊香保 溫泉饅頭','輕井澤王子購物廣場','mont-bell（Outlet）','萬座王子飯店'],
  4:['舊輕井澤 ミカド珈琲','萌木之村','7-11 石和'],5:['忍野八海 土產','MaxValu','全家 河口湖'],
  6:['大涌谷くろたまご館','三島 Skywalk 伴手禮','7-11 伊東'],
- 7:['光伸免稅店','DiverCity','UNIQLO','全家 品川'],
- 8:['FAMIMA PARK','HUMAN MADE','lululemon','ADERERROR','Stüssy','ポケモンセンター','Shake Shack','NIKE','SHIRO','LE LABO','Suica 儲值'],
+ 7:['光伸免稅店','DiverCity','NIKE','UNIQLO','HUMAN MADE','ポケモンセンター','mont-bell','SHIRO'],
+ 8:['FAMIMA PARK','HUMAN MADE','lululemon','ADERERROR','Stüssy','NIKE','LE LABO','SHIRO','無印良品','UNIQLO','Bic Camera','Suica 儲值'],
 };
 const tripDay=()=>{const d=new Date(),t=new Date(d.getTime()+(d.getTimezoneOffset()+540)*60000);const s=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();return s>=20261205&&s<=20261212?s-20261204:0};
 const todayStr=()=>new Date().toLocaleDateString('sv-SE');
