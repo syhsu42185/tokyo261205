@@ -1353,16 +1353,16 @@ const supplyHTML=(s,hi)=>{const h=HOTELS[hi];const cnt=(STORES[hi]||[]).length;r
 /* 分頁 */
 const chips=document.getElementById('chips'),daysEl=document.getElementById('days');
 const VIEWS=[];
-function addView(key,label,sub,el,init,cls=''){VIEWS.push({key,el,init,done:false,maps:[]});chips.insertAdjacentHTML('beforeend',`<a href="#${key}" data-k="${key}" class="${cls}">${label}${sub?`<small>${sub}</small>`:''}</a>`)}
+function addView(key,label,sub,el,init,cls='',chipKey){VIEWS.push({key,el,init,done:false,maps:[],chipKey});if(!chipKey)chips.insertAdjacentHTML('beforeend',`<a href="#${key}" data-k="${key}" class="${cls}">${label}${sub?`<small>${sub}</small>`:''}</a>`)}
 function show(key){
   const v=VIEWS.find(x=>x.key===key)||VIEWS[0];
   VIEWS.forEach(x=>x.el.classList.toggle('on',x===v));
-  chips.querySelectorAll('a').forEach(a=>{const on=a.dataset.k===v.key;a.classList.toggle('on',on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})});
+  chips.querySelectorAll('a').forEach(a=>{const on=a.dataset.k===(v.chipKey||v.key);a.classList.toggle('on',on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})});
   window.scrollTo(0,0);
   if(!v.done){v.done=true;v.init&&v.init(v)}else v.maps.forEach(m=>m.invalidateSize());
 }
 const pager=(prev,next)=>`<nav class="pager">${prev?`<a href="#${prev[0]}"><small>上一頁</small>‹ ${prev[1]}</a>`:'<a class="none"></a>'}${next?`<a class="nx" href="#${next[0]}"><small>下一頁</small>${next[1]} ›</a>`:'<a class="none"></a>'}</nav>`;
-const ORDER=[['overview','總覽'],...DAYS.map(d=>['d'+d.d,'D'+d.d+' '+d.date.slice(0,5)]),['d8','D8 12/12'],['v2','D8 ①原版'],['v3','D8 ③六本木'],['tips','須知'],['buy','必買'],['pay','刷卡']];
+const ORDER=[['overview','總覽'],...DAYS.map(d=>['d'+d.d,'D'+d.d+' '+d.date.slice(0,5)]),['d8','D8 12/12'],['tips','須知'],['buy','必買'],['pay','刷卡']];
 const nb=k=>{const i=ORDER.findIndex(o=>o[0]===k);return [ORDER[i-1],ORDER[i+1]]};
 
 /* 總覽 */
@@ -1434,8 +1434,8 @@ DAYS.forEach(day=>{
 /* Day 8（原版＋V2 共用） */
 const VERS=[['v2','① 原版','12/12 一天 12 站，含澀谷'],['d8','② 澀谷夜燈（現行）','12/11 晚：PARCO＋青の洞窟＋惠比壽，約 23:00 回'],['v3','③ 六本木','12/11 晚：PARCO＋けやき坂＋FAMIMA，約 23:45 回；12/12 睡飽']];
 function mkD8(d,key,chip,chipSub,hh){
-  const [pv,nx]=nb(key),isO=d===D8;
-  ovl.insertAdjacentHTML('beforeend',`<a href="#${key}"><span class="dd" style="color:var(--red)">${chip}<small>${chipSub}</small></span><span><span class="ss">${d.short}</span><br><span class="hh">${hh}</span>${key==='d8'?'<span class="ow" data-d="8"></span>':''}</span><span class="ar">›</span></a>`);
+  const [pv,nx]=nb('d8'),isO=d===D8,main=key==='d8';
+  if(main)ovl.insertAdjacentHTML('beforeend',`<a href="#${key}"><span class="dd" style="color:var(--red)">${chip}<small>${chipSub}</small></span><span><span class="ss">${d.short}</span><br><span class="hh">${hh}</span>${key==='d8'?'<span class="ow" data-d="8"></span>':''}</span><span class="ar">›</span></a>`);
   const el=document.createElement('div');el.className='view';el.id=key;
   const li=(s,i,pre,L)=>{const ni=s.ni!==undefined?s.ni:(isO?i:null),fk=s.fk!==undefined?s.fk:(isO?i:null);
     return `<li class="stop" id="${pre}${i}" data-i="${i}"><div class="b">
@@ -1463,7 +1463,7 @@ function mkD8(d,key,chip,chipSub,hh){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target._m){const L=e.target.dataset.l===key+'e'?eve:d.stops;e.target._m=stopMap(e.target,+e.target.dataset.i,L);v.maps.push(e.target._m)}}),{rootMargin:'200px'});
     el.querySelectorAll('.smap').forEach(x=>io.observe(x));
     v.maps.push(routeMap(el.querySelector('.map'),pts,i=>{const li=stops[i];li.classList.add('open','flash');goTo(li);setTimeout(()=>li.classList.remove('flash'),1500)}));
-  },'d8');
+  },'d8',main?undefined:'d8');
 }
 mkD8(V2,'d8','D8','12/12','夜機返台');
 mkD8(D8,'v2','D8 ①','原版','原本一天 12 站的版本');
