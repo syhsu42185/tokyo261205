@@ -562,6 +562,12 @@ details.supply .in{padding:0 14px 14px}
 #pay .cc .ft{display:flex;justify-content:space-between;font-size:11px;opacity:.9;position:relative;z-index:1;gap:6px}
 #pay .cc .wn{font-size:11px;background:#ffe3e0;color:#9b1c13;border-radius:6px;padding:2px 6px;margin-top:4px;position:relative;z-index:1}
 #pay .cc.cash{--c:#6b7a8c}
+.vers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.vers a{display:block;background:#fff;border:1.5px solid #e3dccf;border-radius:12px;padding:7px 8px;text-decoration:none;color:var(--navy)}
+.vers a b{display:block;font-size:13px}
+.vers a small{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.vers a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.vers a.on small{color:#cfd8e6}
 #pay .cc.suica{--c:#2e9b4a}
 #pay .cc .sinit{display:flex;align-items:center;gap:4px;font-size:11px;position:relative;z-index:1;margin-top:3px}
 #pay .cc .sinit input{width:72px;border:0;border-radius:6px;padding:2px 6px;font:inherit;font-size:12px;font-weight:700;color:#1d4d2a;background:rgba(255,255,255,.9)}
@@ -996,7 +1002,7 @@ const DAYS=[
   {name:'小田原城址公園',sub:'戰國北條氏的根據地',scene:'odawara',ll:[35.2510,139.1535],q:'小田原城址公園',desc:'今天不登天守閣，在公園內看白色天守和護城河。',kv:[['必吃','小田原魚板（かまぼこ）'],['必買','魚板、小田原梅干'],['必拍','天守閣外觀＋松樹'],['注意','下車參觀時間有限，先拍再逛']]},
   {name:'免稅店',sub:'約 1 小時',scene:'dutyfree',noNum:true,desc:'藥妝、電器、伴手禮一次買。',kv:[['注意','先比價再買；備好護照']]},
   {name:'台場 DiverCity Tokyo Plaza',sub:'台場購物中心',scene:'odaiba',mall:'dc',ll:[35.6251,139.7756],q:'ダイバーシティ東京 プラザ',desc:'大型購物中心，有美食街和許多日系品牌。',kv:[['注意','<span class="warn">實物大獨角獸鋼彈已在 2026/8/31 結束展示</span>，現場看不到了'],['必拍','台場夜景，彩虹橋要另外走到海濱公園'],['必逛','館內商店、美食街'],['NIKE','4F 直營店，平日 11:00–20:00。想找 <b>Nike Mind 001</b>（¥13,200）先問有沒有你的尺寸（電話看 Google 地圖）']]}],
- banner:['今晚：澀谷自由行','19:00 跟車回飯店放東西 → 接駁車／步行到品川、山手線到澀谷 → <b>19:40–21:00 澀谷 PARCO</b>（HUMAN MADE、寶可夢中心、Nintendo、SHIRO）＋ <b>mont-bell</b> → 約 21:30 回飯店打包。每站細節看 <a href="#d8">D8 頁上方「12/11 晚上」</a>。明天 08:00 出發，記得跟領隊確認往成田的專車集合時間。'],
+ banner:['今晚：澀谷逛街＋夜燈','19:00 跟車回飯店放東西 → <b>19:40 澀谷 PARCO</b>（HUMAN MADE、寶可夢中心、Nintendo、SHIRO）→ <b>mont-bell</b> → <b>21:00 青の洞窟</b>（12/11 開幕，22:00 熄燈）→ <b>22:05 惠比壽巴卡拉水晶燈</b>（23:00 熄燈）→ 約 23:00 回飯店。三個版本（原版／澀谷夜燈／六本木）在 <a href="#d8">D8 頁上方</a>切換。明天 08:00 出發，記得跟領隊確認往成田的專車集合時間。'],
  supply:{note:'飯店在坡上，買完回程是上坡',rows:[['全家','北品川 4 丁目（就在飯店旁）','約 50m','7:00–23:00','ファミリーマート 北品川四丁目店'],['7-11','北品川 1 丁目店','約 450m','7:00–23:00','セブンイレブン 北品川1丁目店'],['Lawson','東五反田 2 丁目店','約 1.1km','24 小時','ローソン 東五反田二丁目店'],['超市','Maruetsu Petit 北品川店','約 350m','9:00–22:00','マルエツプチ 北品川店'],['超市','My Basket 北品川 1 丁目店','約 400m','7:00–24:00','まいばすけっと 北品川1丁目店']]}},
 ];
 
@@ -1192,8 +1198,15 @@ const V2=(()=>{const O=D8.stops,c=(j,o)=>Object.assign({},O[j],o);
    nx:'步行約 2 分'}),
   c(9,{k:'02',t:'20:27–20:57',stay:'30 分（21:00 關）',ni:9,fk:9,nskip:['Shake Shack 澀谷'],
    p:'5 層樓大店（B1–4F），21:00 關門，從 4F 往下逛比較不會被趕',
-   nx:'步行約 8 分到澀谷站 → 山手線到品川約 13 分 → 接駁車或步行約 12 分（上坡）回飯店'}),
-  {k:'宿',t:'約 21:30',name:'回到東京萬豪酒店',end:true,ll:HOTELS[6].ll,q:HOTELS[6].q,
+   nx:'出門右轉沿公園通り往上走約 10 分，到代々木公園ケヤキ並木'}),
+  {k:'03',t:'21:00–21:40',name:'青の洞窟 SHIBUYA',stay:'40 分（22:00 熄燈）',ll:[35.6668,139.6978],q:'青の洞窟 SHIBUYA 代々木公園ケヤキ並木',
+   p:'約 50 萬顆藍色 LED，從<b>澀谷公園通り</b>一路到<b>代々木公園ケヤキ並木</b>；今年新增發光聖誕樹「THE BLUE TREE」。2026/12/11（五）–12/27，<b>17:00–22:00</b>。12/11 是開幕日、週五晚上人多；下雨可能改時間，當天看官網 shibuya-aonodokutsu.jp',
+   nx:'步行約 10 分到 JR 原宿站 → 山手線到惠比壽約 5 分 → 空中步道約 5 分',
+   art:()=>store('青の洞窟','#1d4fd8','💙','22:00 熄燈')},
+  {k:'04',t:'22:05–22:35',name:'惠比壽花園廣場 巴卡拉水晶燈',stay:'30 分（23:00 熄燈）',ll:[35.6421,139.7137],q:'恵比寿ガーデンプレイス センター広場',
+   p:'世界最大級的 <b>Baccarat 水晶吊燈</b>（センター広場），周圍香檳金色燈飾、時計広場約 10m 聖誕樹；2026/11/14–2027/1/11，<b>點到 23:00</b>。就在回飯店的山手線上，不用多繞',
+   nx:'走回惠比壽站約 5 分 → 山手線到品川約 10 分 → 步行約 12 分（上坡）回飯店'},
+  {k:'宿',t:'約 23:00',name:'回到東京萬豪酒店',end:true,ll:HOTELS[6].ll,q:HOTELS[6].q,
    p:'把行李打包好，明天 08:00 出發、16:00 前回飯店拿行李',
    art:()=>store('TOKYO MARRIOTT','#3a4654','🧳','打包')}];
  const stops=[
@@ -1212,9 +1225,34 @@ const V2=(()=>{const O=D8.stops,c=(j,o)=>Object.assign({},O[j],o);
    art:()=>store('GINZA','#8a6d3b','🛍️','自由逛')},
   c(11,{k:'終'})];
  return {d:8,date:'12/12（六）· 08:00 – 16:00',title:'東京潮流朝聖：原宿 → 有樂町・銀座',short:'東京潮流朝聖 08:00–16:00 → 成田（澀谷 12/11 晚上先逛）',
-  sub:'12/11 晚上：飯店 → 澀谷 PARCO → mont-bell｜12/12：麻布台 → 原宿 → 有樂町 → 銀座',eve,stops,
-  tips:[['前一晚先逛澀谷','12/11 晚上 19:40–21:00 先逛 PARCO、mont-bell，今天不去澀谷，原宿每站多 5–7 分'],
+  sub:'12/11 晚上：澀谷 PARCO → mont-bell → 青の洞窟 → 惠比壽水晶燈｜12/12：麻布台 → 原宿 → 有樂町 → 銀座',eve,stops,eveTitle:'🌙 12/11（五）晚上：澀谷逛街＋夜燈',
+  tips:[['前一晚先逛澀谷','12/11 晚上先逛 PARCO、mont-bell，再看青の洞窟和惠比壽水晶燈；今天不去澀谷，原宿每站多 5–7 分'],
    ['午餐','早上在青山咖啡廳吃早午餐，或 14:45 銀座段吃（午餐代金 ¥2,000）'],
+   ['15:20 一定要走','15:20 前從有樂町站出發，才趕得上 16:00 回飯店'],
+   ['免稅','帶護照，同店同日購物滿 ¥5,000（未稅）'],['週六人潮多','排隊超過預估就果斷跳下一站'],['最晚 16:00 回飯店','專車集合時間以領隊公告為準']]};
+})();
+/* 版本 ③：12/11 晚上 澀谷 → 六本木夜燈 → 麻布台 FAMIMA；12/12 睡飽、青山早午餐 */
+const V3=(()=>{const O=D8.stops,c=(j,o)=>Object.assign({},O[j],o),E=V2.eve,T=V2.stops;
+ const eve=[E[0],E[1],Object.assign({},E[2],{nx:'步行約 8 分到澀谷站半藏門線 → 青山一丁目轉大江戶線 → 六本木（約 21:25 到けやき坂）；不搭計程車也來得及'}),
+  {k:'03',t:'21:25–21:50',name:'六本木之丘 けやき坂',stay:'25 分（22:00 熄燈）',ll:[35.6588,139.7296],q:'六本木ヒルズ けやき坂',
+   p:'「SNOW＆BLUE」藍白燈海，<b>坂道盡頭看得到東京鐵塔</b>；2026/11/5–12/25，<b>17:00–22:00</b>。旁邊 66 廣場、毛利庭園點到 24:00。東京中城（17:00–23:00）走路約 10 分，但跟麻布台反方向，體力夠才去',
+   nx:'走路約 15 分到麻布台之丘（或日比谷線六本木 → 神谷町 1 站）',
+   art:()=>store('けやき坂','#2b5fb3','❄️','22:00 熄燈')},
+  c(1,{k:'04',t:'22:05–23:00',stay:'約 55 分（開到 1:00）',fk:1,
+   p:'全家第一間旗艦店，NIGO 監修；營業到<b>凌晨 1:00</b>，可免稅。<b>必買</b> 限定 T 恤、丹寧外套、托特包、F 字造型「アミマ」娃娃。麻布台之丘聖誕市集 21:00 已收，看不到',
+   nx:'神谷町站（走 1 分）日比谷線到惠比壽約 8 分 → 轉 JR 山手線到品川約 10 分 → 步行約 12 分（上坡）'}),
+  Object.assign({},E[E.length-1],{t:'約 23:45',p:'很晚了，行李明天早上再打包也來得及（12/12 09:00 才出門）'})];
+ const stops=[
+  c(0,{t:'09:00',nx:'步行到品川站 → 山手線到澀谷 → 銀座線到表參道，約 30 分',p:'睡飽一點；退房物品、行李早上打包好再出門。帶護照（免稅用）'}),
+  {k:'02',t:'09:40–10:35',name:'青山早午餐：Café Kitsuné／Blue Bottle',stay:'55 分',ll:[35.6659,139.7144],q:'Cafe Kitsune Aoyama',
+   p:'<b>Café Kitsuné 青山</b>（週六 9:00 開，青山限定甜點）或隔壁一區的 <b>Blue Bottle 青山</b>（8:00 開）。當午餐吃飽一點，下午就不用找地方吃',
+   nx:'沿表參道散步往原宿約 15 分（會經過 Blue Bottle 原宿，可再外帶一杯）',
+   art:()=>store('CAFÉ KITSUNÉ','#c9a24a','🦊','BRUNCH')},
+  ...T.slice(2).map((x,i)=>Object.assign({},x,{k:x.end?'終':String(i+3).padStart(2,'0')}))];
+ return {d:8,date:'12/12（六）· 09:00 – 16:00',title:'睡飽一點：青山早午餐 → 原宿 → 有樂町・銀座',short:'六本木版：12/11 晚上六本木＋FAMIMA，12/12 睡飽',
+  sub:'12/11 晚上：澀谷 PARCO → mont-bell → 六本木けやき坂 → 麻布台 FAMIMA｜12/12：青山 → 原宿 → 有樂町 → 銀座',eve,stops,eveTitle:'🌙 12/11（五）晚上：澀谷逛街＋六本木夜燈＋FAMIMA',
+  tips:[['前一晚逛完澀谷和 FAMIMA','12/11 晚上已去 PARCO、mont-bell、FAMIMA PARK，今天 09:00 才出門'],
+   ['午餐','青山早午餐吃飽一點，或 14:45 銀座段吃（午餐代金 ¥2,000）'],
    ['15:20 一定要走','15:20 前從有樂町站出發，才趕得上 16:00 回飯店'],
    ['免稅','帶護照，同店同日購物滿 ¥5,000（未稅）'],['週六人潮多','排隊超過預估就果斷跳下一站'],['最晚 16:00 回飯店','專車集合時間以領隊公告為準']]};
 })();
@@ -1324,7 +1362,7 @@ function show(key){
   if(!v.done){v.done=true;v.init&&v.init(v)}else v.maps.forEach(m=>m.invalidateSize());
 }
 const pager=(prev,next)=>`<nav class="pager">${prev?`<a href="#${prev[0]}"><small>上一頁</small>‹ ${prev[1]}</a>`:'<a class="none"></a>'}${next?`<a class="nx" href="#${next[0]}"><small>下一頁</small>${next[1]} ›</a>`:'<a class="none"></a>'}</nav>`;
-const ORDER=[['overview','總覽'],...DAYS.map(d=>['d'+d.d,'D'+d.d+' '+d.date.slice(0,5)]),['d8','D8 12/12'],['v2','D8 原版'],['tips','須知'],['buy','必買'],['pay','刷卡']];
+const ORDER=[['overview','總覽'],...DAYS.map(d=>['d'+d.d,'D'+d.d+' '+d.date.slice(0,5)]),['d8','D8 12/12'],['v2','D8 ①原版'],['v3','D8 ③六本木'],['tips','須知'],['buy','必買'],['pay','刷卡']];
 const nb=k=>{const i=ORDER.findIndex(o=>o[0]===k);return [ORDER[i-1],ORDER[i+1]]};
 
 /* 總覽 */
@@ -1394,6 +1432,7 @@ DAYS.forEach(day=>{
 });
 
 /* Day 8（原版＋V2 共用） */
+const VERS=[['v2','① 原版','12/12 一天 12 站，含澀谷'],['d8','② 澀谷夜燈（現行）','12/11 晚：PARCO＋青の洞窟＋惠比壽，約 23:00 回'],['v3','③ 六本木','12/11 晚：PARCO＋けやき坂＋FAMIMA，約 23:45 回；12/12 睡飽']];
 function mkD8(d,key,chip,chipSub,hh){
   const [pv,nx]=nb(key),isO=d===D8;
   ovl.insertAdjacentHTML('beforeend',`<a href="#${key}"><span class="dd" style="color:var(--red)">${chip}<small>${chipSub}</small></span><span><span class="ss">${d.short}</span><br><span class="hh">${hh}</span>${key==='d8'?'<span class="ow" data-d="8"></span>':''}</span><span class="ar">›</span></a>`);
@@ -1407,8 +1446,8 @@ function mkD8(d,key,chip,chipSub,hh){
   const eve=d.eve||[];
   el.innerHTML=`<div class="wrap">
    <div class="dayhead"><div class="daytag">${isO?'DAY 8':'DAY 7 晚 ＋ DAY 8 · V2'} · ${d.date}</div><h2>${d.title}</h2><div class="meals">${d.sub}</div><div class="wx" data-d="8"></div>${mealHTML(8)}${classHTML(8)}</div>
-   ${isO?'<div class="banner"><b>這是原版（備案）</b>12/12 一天走完 12 站、含澀谷。現在採用的是 12/11 晚上先逛澀谷的版本。<a href="#d8">回現行版 →</a></div>':'<div class="banner"><b>現行版</b>澀谷 PARCO、mont-bell 移到 12/11（五）晚上（都開到 21:00）；12/12 原宿每站多待一點，Stüssy 後直接搭千代田線去有樂町，再加回銀座自由逛。原本 12 站的店全部都還在。<a href="#v2">看原版（備案）→</a></div>'}
-   ${eve.length?`<h3 class="sec">🌙 12/11（五）晚上：澀谷</h3><p style="font-size:12.5px;color:var(--muted);margin:2px 2px 8px">在 Aqua City 吃完居酒屋，先跟車回飯店（約 19:00）再出門。要直接在台場解散也行，但只早 20–30 分到澀谷，還要提著戰利品，並先跟領隊講好。</p>
+   <div class="vers">${VERS.map(([k,a,b])=>`<a href="#${k}" class="${k===key?'on':''}"><b>${a}</b><small>${b}</small></a>`).join('')}</div>
+   ${eve.length?`<h3 class="sec">${d.eveTitle||'🌙 12/11（五）晚上'}</h3><p style="font-size:12.5px;color:var(--muted);margin:2px 2px 8px">在 Aqua City 吃完居酒屋，先跟車回飯店（約 19:00）再出門。要直接在台場解散也行，但只早 20–30 分到澀谷，還要提著戰利品，並先跟領隊講好。</p>
    <ol class="stops">${eve.map((s,i)=>li(s,i,key+'e',eve)).join('')}</ol>
    <h3 class="sec">☀️ 12/12（六）</h3>`:''}
    ${posterHTML(d.stops.map((s,i)=>({num:s.k,cls:s.start||s.end?'r':'',tm:s.t,cap:s.name,art:s.art(),go:`${key}s${i}`})),`今日路線・${d.stops.length} 站`)}
@@ -1427,7 +1466,8 @@ function mkD8(d,key,chip,chipSub,hh){
   },'d8');
 }
 mkD8(V2,'d8','D8','12/12','夜機返台');
-mkD8(D8,'v2','D8 原版','備案','原本一天 12 站的版本');
+mkD8(D8,'v2','D8 ①','原版','原本一天 12 站的版本');
+mkD8(V3,'v3','D8 ③','六本木','12/11 晚上去六本木＋FAMIMA 的版本');
 addView('tips','須知','',document.getElementById('tips'));
 document.getElementById('gslist').innerHTML=[...DAYS.flatMap(d=>d.spots.filter(s=>s.gs).flatMap(s=>s.gs.map(g=>gsCard(g,d.d)))),...GOSHUIN_EXTRA.map(([d,...g])=>gsCard(g,d))].join('');
 const CHALL=[...DAYS.flatMap(d=>d.spots.filter(s=>s.ch).flatMap(s=>s.ch.map(c=>[d.d,c]))),...Object.entries(D8CH).flatMap(([i,a])=>a.map(c=>[8,c]))];
