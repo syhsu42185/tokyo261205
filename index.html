@@ -1010,7 +1010,7 @@ const DAYS=[
   {name:'小田原城址公園',sub:'戰國北條氏的根據地',scene:'odawara',ll:[35.2510,139.1535],q:'小田原城址公園',desc:'今天不登天守閣，在公園內看白色天守和護城河。',kv:[['必吃','小田原魚板（かまぼこ）'],['必買','魚板、小田原梅干'],['必拍','天守閣外觀＋松樹'],['注意','下車參觀時間有限，先拍再逛']]},
   {name:'免稅店',sub:'約 1 小時',scene:'dutyfree',noNum:true,desc:'藥妝、電器、伴手禮一次買。',kv:[['注意','先比價再買；備好護照']]},
   {name:'台場 DiverCity Tokyo Plaza',sub:'台場購物中心',scene:'odaiba',mall:'dc',ll:[35.6251,139.7756],q:'ダイバーシティ東京 プラザ',desc:'大型購物中心，有美食街和許多日系品牌。',kv:[['注意','<span class="warn">實物大獨角獸鋼彈已在 2026/8/31 結束展示</span>，現場看不到了'],['必拍','台場夜景，彩虹橋要另外走到海濱公園'],['必逛','館內商店、美食街'],['NIKE','4F 直營店，平日 11:00–20:00。想找 <b>Nike Mind 001</b>（¥13,200）先問有沒有你的尺寸（電話看 Google 地圖）']]}],
- banner:['今晚：澀谷逛街＋夜燈','19:00 跟車回飯店放東西 → <b>19:40 澀谷 PARCO</b>（HUMAN MADE、寶可夢中心、Nintendo、SHIRO）→ <b>mont-bell</b> → <b>21:00 青の洞窟</b>（12/11 開幕，22:00 熄燈）→ <b>22:05 惠比壽巴卡拉水晶燈</b>（23:00 熄燈）→ 約 23:00 回飯店。D8 頁上方可切換「不喝咖啡（09:20 出發）」和「喝咖啡（09:00 出發、Blue Bottle 原宿 20 分）」兩個版本。明天 09:20 出發（喝咖啡版 09:00），記得跟領隊確認往成田的專車集合時間。'],
+ banner:['今晚：澀谷逛街＋夜燈','19:00 跟車回飯店放東西 → <b>19:40 澀谷 PARCO</b>（HUMAN MADE、寶可夢中心、Nintendo、SHIRO）→ <b>mont-bell</b> → <b>21:00 青の洞窟</b>（12/11 開幕，22:00 熄燈）→ <b>22:05 惠比壽巴卡拉水晶燈</b>（23:00 熄燈）→ 約 23:00 回飯店。每站詳細在下面。明天 09:20 出發（喝咖啡版 09:00），記得跟領隊確認往成田的專車集合時間。'],
  supply:{note:'飯店在坡上，買完回程是上坡',rows:[['全家','北品川 4 丁目（就在飯店旁）','約 50m','7:00–23:00','ファミリーマート 北品川四丁目店'],['7-11','北品川 1 丁目店','約 450m','7:00–23:00','セブンイレブン 北品川1丁目店'],['Lawson','東五反田 2 丁目店','約 1.1km','24 小時','ローソン 東五反田二丁目店'],['超市','Maruetsu Petit 北品川店','約 350m','9:00–22:00','マルエツプチ 北品川店'],['超市','My Basket 北品川 1 丁目店','約 400m','7:00–24:00','まいばすけっと 北品川1丁目店']]}},
 ];
 
@@ -1485,11 +1485,8 @@ function mkD8(d,key,chip,chipSub,hh){
      ${ni===8?PARCOFL:''}<div class="smap" data-i="${i}" data-l="${pre}"></div>${ni!=null?(D8CHLL[ni]||[]).map(([n,f,la,lo,t])=>`<div class="chl ${t}">${t==='ck'?'🐹 Chiikawa':'🔴 Pokémon'}：<b>${n}</b>（${f}）・${walkTxt(s.ll,[la,lo])}</div>`).join('')+nearHTML(ni,s):''}${fk!=null?`<div class="finds" data-k="d8s${fk}"></div>`:''}${ni!=null?chHTML(D8CH[ni]):''}${s.nx?`<div class="nx">下一站 ↓ ${s.nx}</div>`:''}</div></li>`};
   const eve=d.eve||[];
   el.innerHTML=`<div class="wrap">
-   <div class="dayhead"><div class="daytag">${isO?'DAY 8':'DAY 7 晚 ＋ DAY 8'} · ${d.date}</div><h2>${d.title}</h2><div class="meals">${d.sub}</div><div class="wx" data-d="8"></div>${mealHTML(8)}${classHTML(8)}</div>
+   <div class="dayhead"><div class="daytag">DAY 8 · ${d.date}</div><h2>${d.title}</h2><div class="meals">${d.sub}</div><div class="wx" data-d="8"></div>${mealHTML(8)}${classHTML(8)}</div>
    <div class="vers">${VERS.map(([k,a,b])=>`<a href="#${k}" class="${k===key?'on':''}"><b>${a}</b><small>${b}</small></a>`).join('')}</div>
-   ${eve.length?`<h3 class="sec">${d.eveTitle||'🌙 12/11（五）晚上'}</h3><p style="font-size:12.5px;color:var(--muted);margin:2px 2px 8px">在 Aqua City 吃完居酒屋，先跟車回飯店（約 19:00）再出門。要直接在台場解散也行，但只早 20–30 分到澀谷，還要提著戰利品，並先跟領隊講好。</p>
-   <ol class="stops">${eve.map((s,i)=>li(s,i,key+'e',eve)).join('')}</ol>
-   <h3 class="sec">☀️ 12/12（六）</h3>`:''}
    ${posterHTML(d.stops.map((s,i)=>({num:s.k,cls:s.start||s.end?'r':'',tm:s.t,cap:s.name,art:s.art(),go:`${key}s${i}`})),`今日路線・${d.stops.length} 站`)}
    <div class="map"></div>
    <div class="maplinks"><span>點數字跳到該站</span><a target="_blank" rel="noopener" href="${dirUrl(d.stops.map(s=>s.q))}">整天路線・Google ↗</a></div>
@@ -1497,6 +1494,10 @@ function mkD8(d,key,chip,chipSub,hh){
    <ol class="stops">${d.stops.map((s,i)=>li(s,i,key+'s',d.stops)).join('')}</ol>
    ${pager(pv,nx)}</div>`;
   daysEl.appendChild(el);
+  if(main&&eve.length){const n=document.getElementById('d7night'),at=n.querySelector('.banner')||n.querySelector('.nh');
+    at.insertAdjacentHTML('afterend',`<h3 class="sec">${d.eveTitle||'🌙 12/11（五）晚上'}</h3><p style="font-size:12.5px;color:var(--muted);margin:2px 2px 8px">在 Aqua City 吃完居酒屋，先跟車回飯店（約 19:00）再出門。要直接在台場解散也行，但只早 20–30 分到澀谷，還要提著戰利品，並先跟領隊講好。</p><ol class="stops">${eve.map((s,i)=>li(s,i,'d7e',eve)).join('')}</ol>`);
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target._m)e.target._m=stopMap(e.target,+e.target.dataset.i,eve)}),{rootMargin:'200px'});
+    n.querySelectorAll('.smap[data-l="d7e"]').forEach(x=>io.observe(x));}
   const stops=[...el.querySelectorAll(`.stop[id^="${key}s"]`)];
   addView(key,chip,chipSub,el,v=>{
     const pts=d.stops.map((s,i)=>({ll:s.end?[s.ll[0]-0.0012,s.ll[1]+0.0016]:s.ll,label:s.start?'起':s.end?'終':String(+s.k),sq:s.start||s.end,tip:s.k+'・'+s.name,idx:i}));
