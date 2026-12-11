@@ -1010,7 +1010,7 @@ const DAYS=[
   {name:'小田原城址公園',sub:'戰國北條氏的根據地',scene:'odawara',ll:[35.2510,139.1535],q:'小田原城址公園',desc:'今天不登天守閣，在公園內看白色天守和護城河。',kv:[['必吃','小田原魚板（かまぼこ）'],['必買','魚板、小田原梅干'],['必拍','天守閣外觀＋松樹'],['注意','下車參觀時間有限，先拍再逛']]},
   {name:'免稅店',sub:'約 1 小時',scene:'dutyfree',noNum:true,desc:'藥妝、電器、伴手禮一次買。',kv:[['注意','先比價再買；備好護照']]},
   {name:'台場 DiverCity Tokyo Plaza',sub:'台場購物中心',scene:'odaiba',mall:'dc',ll:[35.6251,139.7756],q:'ダイバーシティ東京 プラザ',desc:'大型購物中心，有美食街和許多日系品牌。',kv:[['注意','<span class="warn">實物大獨角獸鋼彈已在 2026/8/31 結束展示</span>，現場看不到了'],['必拍','台場夜景，彩虹橋要另外走到海濱公園'],['必逛','館內商店、美食街'],['NIKE','4F 直營店，平日 11:00–20:00。想找 <b>Nike Mind 001</b>（¥13,200）先問有沒有你的尺寸（電話看 Google 地圖）']]}],
- banner:['今晚：澀谷逛街＋夜燈','19:00 跟車回飯店放東西 → <b>19:40 澀谷 PARCO</b>（HUMAN MADE、寶可夢中心、Nintendo、SHIRO）→ <b>mont-bell</b> → <b>21:00 青の洞窟</b>（12/11 開幕，22:00 熄燈）→ <b>22:05 惠比壽巴卡拉水晶燈</b>（23:00 熄燈）→ 約 23:00 回飯店。三個版本（原版／澀谷夜燈／六本木）在 <a href="#d8">D8 頁上方</a>切換。明天 09:20 出發，記得跟領隊確認往成田的專車集合時間。'],
+ banner:['今晚：澀谷逛街＋夜燈','19:00 跟車回飯店放東西 → <b>19:40 澀谷 PARCO</b>（HUMAN MADE、寶可夢中心、Nintendo、SHIRO）→ <b>mont-bell</b> → <b>21:00 青の洞窟</b>（12/11 開幕，22:00 熄燈）→ <b>22:05 惠比壽巴卡拉水晶燈</b>（23:00 熄燈）→ 約 23:00 回飯店。D8 頁上方可切換「不喝咖啡（09:20 出發）」和「喝咖啡（08:30 出發、Blue Bottle 原宿）」兩個版本。明天 09:20 出發（喝咖啡版 08:30），記得跟領隊確認往成田的專車集合時間。'],
  supply:{note:'飯店在坡上，買完回程是上坡',rows:[['全家','北品川 4 丁目（就在飯店旁）','約 50m','7:00–23:00','ファミリーマート 北品川四丁目店'],['7-11','北品川 1 丁目店','約 450m','7:00–23:00','セブンイレブン 北品川1丁目店'],['Lawson','東五反田 2 丁目店','約 1.1km','24 小時','ローソン 東五反田二丁目店'],['超市','Maruetsu Petit 北品川店','約 350m','9:00–22:00','マルエツプチ 北品川店'],['超市','My Basket 北品川 1 丁目店','約 400m','7:00–24:00','まいばすけっと 北品川1丁目店']]}},
 ];
 
@@ -1216,7 +1216,7 @@ const V2=(()=>{const O=D8.stops,c=(j,o)=>Object.assign({},O[j],o);
    p:'世界最大級的 <b>Baccarat 水晶吊燈</b>（センター広場），周圍香檳金色燈飾、時計広場約 10m 聖誕樹；2026/11/14–2027/1/11，<b>點到 23:00</b>。就在回飯店的山手線上，不用多繞',
    nx:'走回惠比壽站約 5 分 → 山手線到品川約 10 分 → 步行約 12 分（上坡）回飯店'},
   {k:'宿',t:'約 23:00',name:'回到東京萬豪酒店',end:true,ll:HOTELS[6].ll,q:HOTELS[6].q,
-   p:'把行李打包好，明天 09:20 出發、15:30 前回飯店拿行李',
+   p:'把行李打包好，明天 09:20 出發（喝咖啡版 08:30）、15:30 前回飯店拿行李',
    art:()=>store('TOKYO MARRIOTT','#3a4654','🧳','打包')}];
  const stops=[
   c(0,{}),c(1,{fk:1,ni:1}),c(2,{fk:2,ni:2,t:'11:00–11:15',stay:'待 15 分'}),c(3,{fk:3,ni:3,t:'11:21–11:33',stay:'待 12 分'}),
@@ -1279,6 +1279,19 @@ const PARCOFL=(()=>{const L=[
  ['1F','','<span class="lk">★HUMAN MADE PART 1・2</span>、<span class="lk">★SHIRO</span>、CELINE、THOM BROWNE、DIOR BEAUTY、Café Marly',1],
  ['B1','CHAOS KITCHEN 美食','<span class="lk">★CURRY UP</span>（HUMAN MADE 開的咖哩）、ちいかわラーメン 豚（不確定還有沒有開）、Jikasei MENSHO、うどん おにやんま',1]];
  return `<details class="pfl"><summary>🏬 PARCO 樓層指示（★ 你可能會喜歡的店）</summary>${L.map(([f,th,shops,hot])=>`<div class="fr${hot?' hot':''}"><b class="f">${f}</b><div>${th?`<small>${th}</small><br>`:''}${shops}</div></div>`).join('')}<div class="nt">建議順序：搭電梯直上 6F → 手扶梯往下 5F → 2F → 1F，B1 有空再去。商店約 21:00 關門。PARCO 官網 12/10 維修中，樓層是整理 11 月新聞稿和網路資料的結果，以現場樓層圖為準。</div></details>`})();
+/* 喝咖啡版：08:30 出發 → FAMIMA → Blue Bottle 原宿 → HUMAN MADE TOKYO */
+const VC=(()=>{const T=V2.stops,E=V2.eve,BB=[35.6668,139.7035];
+ const stops=[
+  Object.assign({},T[0],{t:'08:30'}),
+  Object.assign({},T[1],{t:'09:20–09:40',nx:'神谷町站日比谷線 → 霞ケ関轉千代田線 → 明治神宮前〈原宿〉站，約 20 分，出站步行約 3 分（約 10:05 到）'}),
+  {k:'03',t:'10:05–10:50',name:'Blue Bottle 原宿カフェ',stay:'待 45 分',ll:BB,q:'ブルーボトルコーヒー 原宿カフェ',
+   p:'2026/3 新開，神宮前 6-15-17，8:00–20:00。坐下來喝咖啡、吃點東西當早餐；外帶一杯邊走也可以',
+   nx:'步行約 6 分到 HUMAN MADE TOKYO（明治通り）',art:()=>store('BLUE BOTTLE','#2a7fc1','☕','原宿')},
+  ...T.slice(2).map((x,i)=>Object.assign({},x,{k:x.end?'終':String(i+4).padStart(2,'0')}))];
+ const eve=E.map(x=>x.end?Object.assign({},x,{p:'把行李打包好，明天 08:30 出發、15:30 前回飯店拿行李'}):x);
+ return Object.assign({},V2,{date:'12/12（六）· 08:30 – 15:30',short:'喝咖啡版 08:30–15:30',stops,eve,
+  tips:[['喝咖啡版','比不喝咖啡版早 50 分出門，多一站 Blue Bottle 原宿；11:00 以後都一樣'],...V2.tips]});
+})();
 const D8CHLL={"8": [["ポケモンセンターシブヤ", "渋谷 PARCO 6F", 35.66193, 139.69875, "pk"]]};
 const mTxt=m=>m<1000?Math.round(m/10)*10+'m':(m/1000).toFixed(1)+'km',wMin=m=>Math.max(1,Math.round(m*1.3/80));
 const howTxt=(how,m,dt)=>how==='along'?`離 Stüssy 約 ${mTxt(m)}・步行約 ${wMin(m)} 分｜${dt<40?'就在路上':'多繞約 '+mTxt(dt)}`:how==='here'?`距本站約 ${mTxt(m)}・步行約 ${wMin(m)} 分`:how==='seg'?(m<60?'往下一站的路上，幾乎不用繞路':`往下一站的路上，多繞約 ${mTxt(m)}（約 ${wMin(m)} 分）`):how==='rt'?`從本站來回約 ${mTxt(m)}（約 ${wMin(m)} 分）`:`離下一站約 ${mTxt(m)}・步行約 ${wMin(m)} 分`;
@@ -1459,7 +1472,7 @@ DAYS.forEach(day=>{
 });
 
 /* Day 8（原版＋V2 共用） */
-const VERS=[['v2','① 原版','12/12 一天 12 站，含澀谷'],['d8','② 澀谷夜燈（現行）','12/11 晚：PARCO＋青の洞窟＋惠比壽，約 23:00 回'],['v3','③ 六本木','12/11 晚：PARCO＋けやき坂＋FAMIMA，約 23:10 回；12/12 睡飽']];
+const VERS=[['d8','① 不喝咖啡','09:20 出發 → FAMIMA → 11:00 原宿'],['v2','② 喝咖啡','08:30 出發 → FAMIMA → Blue Bottle 原宿 → 11:00']];
 function mkD8(d,key,chip,chipSub,hh){
   const [pv,nx]=nb('d8'),isO=!!d.orig,main=key==='d8';
   if(main)ovl.insertAdjacentHTML('beforeend',`<a href="#${key}"><span class="dd" style="color:var(--red)">${chip}<small>${chipSub}</small></span><span><span class="ss">${d.short}</span><br><span class="hh">${hh}</span>${key==='d8'?'<span class="ow" data-d="8"></span>':''}</span><span class="ar">›</span></a>`);
@@ -1472,7 +1485,7 @@ function mkD8(d,key,chip,chipSub,hh){
      ${ni===8?PARCOFL:''}<div class="smap" data-i="${i}" data-l="${pre}"></div>${ni!=null?(D8CHLL[ni]||[]).map(([n,f,la,lo,t])=>`<div class="chl ${t}">${t==='ck'?'🐹 Chiikawa':'🔴 Pokémon'}：<b>${n}</b>（${f}）・${walkTxt(s.ll,[la,lo])}</div>`).join('')+nearHTML(ni,s):''}${fk!=null?`<div class="finds" data-k="d8s${fk}"></div>`:''}${ni!=null?chHTML(D8CH[ni]):''}${s.nx?`<div class="nx">下一站 ↓ ${s.nx}</div>`:''}</div></li>`};
   const eve=d.eve||[];
   el.innerHTML=`<div class="wrap">
-   <div class="dayhead"><div class="daytag">${isO?'DAY 8':'DAY 7 晚 ＋ DAY 8 · V2'} · ${d.date}</div><h2>${d.title}</h2><div class="meals">${d.sub}</div><div class="wx" data-d="8"></div>${mealHTML(8)}${classHTML(8)}</div>
+   <div class="dayhead"><div class="daytag">${isO?'DAY 8':'DAY 7 晚 ＋ DAY 8'} · ${d.date}</div><h2>${d.title}</h2><div class="meals">${d.sub}</div><div class="wx" data-d="8"></div>${mealHTML(8)}${classHTML(8)}</div>
    <div class="vers">${VERS.map(([k,a,b])=>`<a href="#${k}" class="${k===key?'on':''}"><b>${a}</b><small>${b}</small></a>`).join('')}</div>
    ${eve.length?`<h3 class="sec">${d.eveTitle||'🌙 12/11（五）晚上'}</h3><p style="font-size:12.5px;color:var(--muted);margin:2px 2px 8px">在 Aqua City 吃完居酒屋，先跟車回飯店（約 19:00）再出門。要直接在台場解散也行，但只早 20–30 分到澀谷，還要提著戰利品，並先跟領隊講好。</p>
    <ol class="stops">${eve.map((s,i)=>li(s,i,key+'e',eve)).join('')}</ol>
@@ -1493,8 +1506,7 @@ function mkD8(d,key,chip,chipSub,hh){
   },'d8',main?undefined:'d8');
 }
 mkD8(V2,'d8','D8','12/12','夜機返台');
-mkD8(Object.assign({},D8,{orig:true,stops:D8.stops.map((s,i)=>Object.assign({ni:i,fk:i},s)).filter(s=>!s.drop).map((s,i)=>Object.assign({},s,{k:s.end?'終':String(i+1).padStart(2,'0')}))}),'v2','D8 ①','原版','原本一天 12 站的版本');
-mkD8(V3,'v3','D8 ③','六本木','12/11 晚上去六本木＋FAMIMA 的版本');
+mkD8(VC,'v2','D8 ②','喝咖啡','喝咖啡版：08:30 出發、Blue Bottle 原宿');
 addView('tips','須知','',document.getElementById('tips'));
 document.getElementById('gslist').innerHTML=[...DAYS.flatMap(d=>d.spots.filter(s=>s.gs).flatMap(s=>s.gs.map(g=>gsCard(g,d.d)))),...GOSHUIN_EXTRA.map(([d,...g])=>gsCard(g,d))].join('');
 const CHALL=[...DAYS.flatMap(d=>d.spots.filter(s=>s.ch).flatMap(s=>s.ch.map(c=>[d.d,c]))),...Object.entries(D8CH).flatMap(([i,a])=>a.map(c=>[8,c]))];
