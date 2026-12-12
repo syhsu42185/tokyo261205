@@ -1278,6 +1278,17 @@ const PARCOFL=(()=>{const L=[
  ['1F','','<span class="lk">★HUMAN MADE PART 1・2</span>、<span class="lk">★SHIRO</span>、CELINE、THOM BROWNE、DIOR BEAUTY、Café Marly',1],
  ['B1','CHAOS KITCHEN 美食','<span class="lk">★CURRY UP</span>（HUMAN MADE 開的咖哩）、ちいかわラーメン 豚（不確定還有沒有開）、Jikasei MENSHO、うどん おにやんま',1]];
  return `<details class="pfl"><summary>🏬 PARCO 樓層指示（★ 你可能會喜歡的店）</summary>${L.map(([f,th,shops,hot])=>`<div class="fr${hot?' hot':''}"><b class="f">${f}</b><div>${th?`<small>${th}</small><br>`:''}${shops}</div></div>`).join('')}<div class="nt">建議順序：搭電梯直上 6F → 手扶梯往下 5F → 2F → 1F，B1 有空再去。商店約 21:00 關門。PARCO 官網 12/10 維修中，樓層是整理 11 月新聞稿和網路資料的結果，以現場樓層圖為準。</div></details>`})();
+const NRTFL=(()=>{const L=[
+ ['3F 免稅','Fa-So-La DUTY FREE／JAPAN DUTY FREE','菸酒（本館・Gate・ANNEX 三間）、化妝品香水（本館・Gate 兩間）、<span class="lk">★JAPAN DUTY FREE</span> 綜合免稅。大多 07:00／07:30–22:00',1],
+ ['3F 伴手禮','JAL PLAZA 74GATESHOP／63GATESHOP','<span class="lk">★ROYCE\'、白い恋人、LeTAO</span>（74 號店有列，LeTAO 推雙層起司蛋糕）、零食飲料、民藝品。74 號 07:30–21:30、63 號 07:30–22:15（依航班調整）',1],
+ ['3F 秋葉原','Fa-So-La TAX FREE AKIHABARA','<span class="lk">★動漫角色・玩具</span>、家電（Sony 等）、手錶、和風雜貨、點心。07:00–22:00；Fa-So-La 也有東京ばな奈機場限定款',1],
+ ['3F','Fa-So-La AKIHABARA+／Watches & Accessories','時尚雜貨、手錶飾品，07:00／07:30–22:00',0],
+ ['3F 藥妝','マツモトキヨシ／DRUG BOX','藥妝最後補貨，07:30–22:00',1],
+ ['3F','改造社書店','書・文具，07:30–21:00',0],
+ ['3F 精品','NARITA 5th AVENUE','DIOR／CHANEL 美妝香水（到 22:00／21:30）、GUCCI、BOTTEGA VENETA、BVLGARI、Cartier、BURBERRY、BOUCHERON 等共 18 間，多為 07:30–21:00',0],
+ ['3F 咖啡','TULLY\'S COFFEE','07:30–21:00',0],
+ ['2F 美食','JAPAN FOOD HALL','鰻魚 四代目菊川、天婦羅 日本橋玉井、鐵板燒 道頓堀 栗田、三文亭、KANNO COFFEE、水果パーラー Mi\'z 等，07:30–22:00',1]];
+ return `<details class="pfl"><summary>🛍️ 成田第 2 航廈 出境後店家（★ 推薦）</summary>${L.map(([f,th,shops,hot])=>`<div class="fr${hot?' hot':''}"><b class="f">${f}</b><div>${th?`<small>${th}</small><br>`:''}${shops}</div></div>`).join('')}<div class="nt">都在本館 3F（美食街在 2F），過完安檢和出境審查就到。JX805 20:10 起飛，店家多開到 21:00–22:00，登機前時間都夠逛；登機口最好在 19:30 前到。寶可夢 ポケモンストア在第 1 航廈（出境前），過了出境就去不了。整理自成田機場官網 12/12 店家列表，部分店家官網收合沒列出，以現場為準。</div></details>`})();
 /* 喝咖啡版：09:00 出發 → FAMIMA → Blue Bottle 原宿 → HUMAN MADE TOKYO */
 const VC=(()=>{const T=V2.stops,E=V2.eve,BB=[35.6668,139.7035];
  const stops=[
@@ -1481,7 +1492,7 @@ function mkD8(d,key,chip,chipSub,hh){
      <div class="t"><span class="num ${s.start||s.end?'r':''}">${s.k}</span>${s.t}${s.stay?`<span class="stay">${s.stay}</span>`:''}</div>
      <h4>${s.name}</h4><p>${s.p}</p>
      <div class="more"><a href="${G(s.q)}" target="_blank" rel="noopener">Google 地圖 ↗</a>${L[i+1]?`<a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(s.q)}&destination=${encodeURIComponent(L[i+1].q)}&travelmode=transit" target="_blank" rel="noopener">到下一站怎麼走 ↗</a>`:''}</div>
-     ${ni===8?PARCOFL:''}<div class="smap" data-i="${i}" data-l="${pre}"></div>${ni!=null?(D8CHLL[ni]||[]).map(([n,f,la,lo,t])=>`<div class="chl ${t}">${t==='ck'?'🐹 Chiikawa':'🔴 Pokémon'}：<b>${n}</b>（${f}）・${walkTxt(s.ll,[la,lo])}</div>`).join('')+nearHTML(ni,s):''}${fk!=null?`<div class="finds" data-k="d8s${fk}"></div>`:''}${ni!=null?chHTML(D8CH[ni]):''}${s.nx?`<div class="nx">下一站 ↓ ${s.nx}</div>`:''}</div></li>`};
+     ${ni===8?PARCOFL:''}${ni===11?NRTFL:''}<div class="smap" data-i="${i}" data-l="${pre}"></div>${ni!=null?(D8CHLL[ni]||[]).map(([n,f,la,lo,t])=>`<div class="chl ${t}">${t==='ck'?'🐹 Chiikawa':'🔴 Pokémon'}：<b>${n}</b>（${f}）・${walkTxt(s.ll,[la,lo])}</div>`).join('')+nearHTML(ni,s):''}${fk!=null?`<div class="finds" data-k="d8s${fk}"></div>`:''}${ni!=null?chHTML(D8CH[ni]):''}${s.nx?`<div class="nx">下一站 ↓ ${s.nx}</div>`:''}</div></li>`};
   const eve=d.eve||[];
   el.innerHTML=`<div class="wrap">
    <div class="dayhead"><div class="daytag">DAY 8 · ${d.date}</div><h2>${d.title}</h2><div class="meals">${d.sub}</div><div class="wx" data-d="8"></div>${mealHTML(8)}${classHTML(8)}</div>
