@@ -661,6 +661,7 @@ footer{color:var(--muted);font-size:11px;padding:20px 0 10px;line-height:1.6}
 /* 輕井澤 我的必逛 */
 .kzm{margin-top:10px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 1px 6px rgba(23,48,79,.07)}
 .kzm h4{margin:0 2px 6px;font-size:13px;color:var(--navy)}
+.nmap{display:block;position:relative;margin:6px 0;border:1px solid #e4e8ee;border-radius:9px;overflow:hidden}.nmap img{display:block;width:100%;height:auto}.nmap span{position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px}
 .kzm .maps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .kzm .maps a{position:relative;display:block;border-radius:9px;overflow:hidden;border:1px solid #e4e8ee}
 .kzm .maps img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
@@ -1279,16 +1280,16 @@ const PARCOFL=(()=>{const L=[
  ['B1','CHAOS KITCHEN 美食','<span class="lk">★CURRY UP</span>（HUMAN MADE 開的咖哩）、ちいかわラーメン 豚（不確定還有沒有開）、Jikasei MENSHO、うどん おにやんま',1]];
  return `<details class="pfl"><summary>🏬 PARCO 樓層指示（★ 你可能會喜歡的店）</summary>${L.map(([f,th,shops,hot])=>`<div class="fr${hot?' hot':''}"><b class="f">${f}</b><div>${th?`<small>${th}</small><br>`:''}${shops}</div></div>`).join('')}<div class="nt">建議順序：搭電梯直上 6F → 手扶梯往下 5F → 2F → 1F，B1 有空再去。商店約 21:00 關門。PARCO 官網 12/10 維修中，樓層是整理 11 月新聞稿和網路資料的結果，以現場樓層圖為準。</div></details>`})();
 const NRTFL=(()=>{const L=[
- ['3F 免稅','Fa-So-La DUTY FREE／JAPAN DUTY FREE','菸酒（本館・Gate・ANNEX 三間）、化妝品香水（本館・Gate 兩間）、<span class="lk">★JAPAN DUTY FREE</span> 綜合免稅。大多 07:00／07:30–22:00',1],
- ['3F 伴手禮','JAL PLAZA 74GATESHOP／63GATESHOP','<span class="lk">★ROYCE\'、白い恋人、LeTAO</span>（74 號店有列，LeTAO 推雙層起司蛋糕）、零食飲料、民藝品。74 號 07:30–21:30、63 號 07:30–22:15（依航班調整）',1],
- ['3F 秋葉原','Fa-So-La TAX FREE AKIHABARA','<span class="lk">★動漫角色・玩具</span>、家電（Sony 等）、手錶、和風雜貨、點心。07:00–22:00；Fa-So-La 也有東京ばな奈機場限定款',1],
+ ['3F 免稅','① JAPAN DUTY FREE（圖上寫 JAL DUTYFREE 主棧店）／Fa-So-La DUTY FREE','菸酒（本館・Gate・ANNEX 三間）、化妝品香水（本館・Gate 兩間）、<span class="lk">★JAPAN DUTY FREE</span> 綜合免稅。大多 07:00／07:30–22:00',1],
+ ['3F 伴手禮','④ JAL PLAZA 74GATESHOP（往 71–74 登機口）／⑤ 63GATESHOP（往 61–64 登機口）','<span class="lk">★ROYCE\'、白い恋人、LeTAO</span>（74 號店有列，LeTAO 推雙層起司蛋糕）、零食飲料、民藝品。74 號 07:30–21:30、63 號 07:30–22:15（依航班調整）',1],
+ ['3F 秋葉原','② Fa-So-La TAX FREE AKIHABARA','<span class="lk">★動漫角色・玩具</span>、家電（Sony 等）、手錶、和風雜貨、點心。07:00–22:00；Fa-So-La 也有東京ばな奈機場限定款',1],
  ['3F','Fa-So-La AKIHABARA+／Watches & Accessories','時尚雜貨、手錶飾品，07:00／07:30–22:00',0],
- ['3F 藥妝','マツモトキヨシ／DRUG BOX','藥妝最後補貨，07:30–22:00',1],
+ ['3F 藥妝','③ マツモトキヨシ／DRUG BOX','藥妝最後補貨，07:30–22:00',1],
  ['3F','改造社書店','書・文具，07:30–21:00',0],
  ['3F 精品','NARITA 5th AVENUE','DIOR／CHANEL 美妝香水（到 22:00／21:30）、GUCCI、BOTTEGA VENETA、BVLGARI、Cartier、BURBERRY、BOUCHERON 等共 18 間，多為 07:30–21:00',0],
  ['3F 咖啡','TULLY\'S COFFEE','07:30–21:00',0],
  ['2F 美食','JAPAN FOOD HALL','鰻魚 四代目菊川、天婦羅 日本橋玉井、鐵板燒 道頓堀 栗田、三文亭、KANNO COFFEE、水果パーラー Mi\'z 等，07:30–22:00',1]];
- return `<details class="pfl"><summary>🛍️ 成田第 2 航廈 出境後店家（★ 推薦）</summary>${L.map(([f,th,shops,hot])=>`<div class="fr${hot?' hot':''}"><b class="f">${f}</b><div>${th?`<small>${th}</small><br>`:''}${shops}</div></div>`).join('')}<div class="nt">都在本館 3F（美食街在 2F），過完安檢和出境審查就到。JX805 20:10 起飛，店家多開到 21:00–22:00，登機前時間都夠逛；登機口最好在 19:30 前到。寶可夢 ポケモンストア在第 1 航廈（出境前），過了出境就去不了。整理自成田機場官網 12/12 店家列表，部分店家官網收合沒列出，以現場為準。</div></details>`})();
+ return `<details class="pfl"><summary>🛍️ 成田第 2 航廈 出境後店家（★ 推薦）</summary><a class="nmap" href="img/nrt_t2_3f.jpg?v=1" target="_blank"><img src="img/nrt_t2_3f.jpg?v=1" alt="T2 3F 樓層圖" loading="lazy"><span>3F 出境後・紅圈＝下面編號・點圖放大</span></a><a class="nmap" href="img/nrt_t2_2f.jpg?v=1" target="_blank"><img src="img/nrt_t2_2f.jpg?v=1" alt="T2 2F 美食街" loading="lazy"></a>${L.map(([f,th,shops,hot])=>`<div class="fr${hot?' hot':''}"><b class="f">${f}</b><div>${th?`<small>${th}</small><br>`:''}${shops}</div></div>`).join('')}<div class="nt">都在本館 3F（美食街在 2F），過完安檢和出境審查就到；精品街 NARITA 5th AVENUE 在正中間，JAL PLAZA 兩間分別在往左右登機口的走道上，<b>先看登機口在哪一側，順路買</b>。JX805 20:10 起飛，店家多開到 21:00–22:00，登機前時間都夠逛；登機口最好在 19:30 前到。寶可夢 ポケモンストア在第 1 航廈（出境前），過了出境就去不了。整理自成田機場官網 12/12 店家列表，部分店家官網收合沒列出，以現場為準。樓層圖截自成田機場官網互動地圖（12/12）。</div></details>`})();
 /* 喝咖啡版：09:00 出發 → FAMIMA → Blue Bottle 原宿 → HUMAN MADE TOKYO */
 const VC=(()=>{const T=V2.stops,E=V2.eve,BB=[35.6668,139.7035];
  const stops=[
